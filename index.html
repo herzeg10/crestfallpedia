@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crestfallpedia</title>
+<style>
+/* VOICE everyday: un'enciclopedia libera, sobria, scritta da un vecchio ottico pignolo
+   IDEA una wiki nello stile di un'enciclopedia online: voci, infobox, indice, note a piè di pagina, link rossi per ciò che Kai non sa
+   PICTURE i ritratti nelle infobox e la voce in vetrina in prima pagina
+   COLOUR bianco, testo #202122, link blu #36c, link rossi #d73333, riquadri grigi #f8f9fa; notte #101418
+   TYPE Georgia/Linux Libertine per i titoli, sans di sistema per il testo
+   LAYOUT barra in alto con ricerca, menu laterale a sinistra, voce al centro con infobox a destra; sul telefono menu a scomparsa */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#202122,#eaecf0);--soft:light-dark(#54595d,#a2a9b1);--line:light-dark(#a2a9b1,#54595d);--hair:light-dark(#eaecf0,#27292d);--box:light-dark(#f8f9fa,#1b1d22);--link:light-dark(#3366cc,#88a3e8);--vis:light-dark(#6a60b0,#a799e0);--new:light-dark(#d73333,#fd7865);--note:light-dark(#fef6e7,#2b2416);--noteb:light-dark(#edab00,#a87e12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}a.new{color:var(--new)}
+.serif,h1,h2{font-family:"Linux Libertine","Libertinus Serif",Georgia,Times,serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hatnote{font-style:italic;padding-left:1.6em;margin:.2em 0 .6em;color:light-dark(#54595d,#a2a9b1)}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:14px;padding:10px max(2vw,14px);border-bottom:1px solid var(--hair);position:sticky;top:0;background:var(--bg);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none!important;flex:none}
+.logo svg{width:44px;height:44px}
+.logo b{display:block;font-family:"Linux Libertine",Georgia,serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.02em}
+.logo small{display:block;font-size:12.5px;color:var(--soft);line-height:1.3;font-family:Georgia,serif;font-style:italic}
+.srch{flex:1;max-width:520px;position:relative}
+.srch input{width:100%;font-size:16px;font-family:inherit;padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);min-height:40px}
+.srch input:focus{outline:2px solid var(--link);outline-offset:-1px;border-color:var(--link)}
+.srch svg{position:absolute;left:10px;top:11px;width:18px;height:18px;fill:var(--soft)}
+#sug{position:absolute;left:0;right:0;top:100%;background:var(--bg);border:1px solid var(--line);border-top:0;display:none;max-height:60vh;overflow:auto}
+#sug a{display:block;padding:8px 12px;color:var(--ink);border-top:1px solid var(--hair)}#sug a:hover,#sug a.hi{background:var(--box);text-decoration:none}
+#sug small{display:block;color:var(--soft);font-size:13px}
+#menu{display:none;background:none;border:1px solid transparent;color:var(--ink);font:inherit;min-height:40px;min-width:44px;cursor:pointer;border-radius:2px}
+#menu:hover{border-color:var(--line)}
+.lay{display:grid;grid-template-columns:190px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav.side{padding:18px 12px 30px max(2vw,14px);font-size:14px}
+nav.side h4{margin:16px 0 4px;font-size:13px;font-weight:400;color:var(--soft);border-bottom:1px solid var(--hair);padding-bottom:3px}
+nav.side a{display:block;padding:4px 0}
+@media(max-width:820px){#menu{display:block}.lay{display:block}nav.side{display:none;border-bottom:1px solid var(--hair);columns:2;padding:8px 16px 16px}nav.side.open{display:block}nav.side h4{break-after:avoid}.logo small{display:none}.logo b{font-size:19px}.logo svg{width:36px;height:36px}}
+</style>
+<header>
+<button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+<a class="logo" href="#pagina-principale" aria-label="Crestfallpedia, pagina principale">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/><path d="M20 38c6-10 18-14 26-12" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="27" r="3" fill="currentColor"/><g fill="currentColor"><circle cx="32" cy="3" r="2.2"/><circle cx="54.7" cy="13.9" r="2.2"/><circle cx="60.3" cy="38.5" r="2.2"/><circle cx="44.6" cy="58.2" r="2.2"/><circle cx="19.4" cy="58.2" r="2.2"/><circle cx="3.7" cy="38.5" r="2.2"/><circle cx="9.3" cy="13.9" r="2.2"/></g></svg>
+<span><b>Crestfallpedia</b><small>Il compendio di Kai van Elschout</small></span></a>
+<div class="srch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8"/></svg><input id="q" type="search" placeholder="Cerca in Crestfallpedia" aria-label="Cerca" autocomplete="off"><div id="sug"></div></div>
+</header>
+<div class="lay">
+<nav class="side" id="side" aria-label="Navigazione">
+<a href="#pagina-principale">Pagina principale</a>
+<a href="#prefazione">Prefazione</a>
+<a href="#cronaca">Cronaca del viaggio</a>
+<a href="#tutte-le-voci">Tutte le voci</a>
+<a href="#voce-casuale">Voce casuale</a>
+<h4>La compagnia</h4>
+<a href="#kai-van-elschout">Kai van Elschout</a>
+<a href="#milo-bottavera">Milo Bottavera</a>
+<a href="#dex-star">Dex Star</a>
+<a href="#chrome-hearts">Chrome Hearts</a>
+<a href="#vael-thar">Vael'Thar</a>
+<a href="#dilanor">Dilanor</a>
+<a href="#dado">Dado</a>
+<h4>Categorie</h4>
+<a href="#categoria-personaggi">Personaggi</a>
+<a href="#categoria-luoghi">Luoghi</a>
+<a href="#categoria-doni">Doni dei Peccati</a>
+<a href="#categoria-culto">Culto del Peccato</a>
+<a href="#categoria-eventi">Eventi</a>
+<a href="#categoria-creature">Creature</a>
+<h4>Strumenti</h4>
+<a href="#domande-aperte">Domande aperte</a>
+<a href="#oggetti-della-compagnia">Bagagli e tesoro</a>
+</nav>
+
+<style>
+main{padding:14px max(2.4vw,16px) 60px;min-width:0}
+.tabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font-size:14px;margin-bottom:0}
+.tabs span{padding:6px 2px;border-bottom:2px solid var(--ink);margin-bottom:-1px}
+.tabs em{color:var(--soft);font-style:normal;padding:6px 2px}
+#ttl{font-size:clamp(28px,4vw,34px);line-height:1.25;margin:16px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
+#from{font-size:13.5px;color:var(--soft);margin:6px 0 14px}
+#body{font-size:16px;line-height:1.65}
+#body p{margin:0 0 12px}
+#body h2{font-size:1.5em;line-height:1.3;margin:26px 0 10px;padding-bottom:2px;border-bottom:1px solid var(--line);clear:none}
+#body h3{font-size:1.06em;font-weight:700;margin:18px 0 6px}
+#body ul,#body ol{margin:4px 0 12px;padding-left:22px}#body li{margin-bottom:4px}
+.hat{font-style:italic;padding-left:1.6em;margin-bottom:10px!important;color:var(--ink)}
+.ib{float:right;clear:right;width:280px;margin:0 0 14px 20px;border:1px solid var(--line);background:var(--box);font-size:13.6px;line-height:1.45;padding:4px}
+.ib .h{text-align:center;font-weight:700;font-size:15.5px;padding:6px 4px;background:light-dark(#dfe6f2,#26324a)}
+.ib img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:top;margin:4px 0 2px}
+.ib img.bs{aspect-ratio:1/1;object-position:50% 15%}
+.ib img.ls{aspect-ratio:4/3;object-position:center}
+.ib img.sq{aspect-ratio:1/1;object-position:center}
+.ib .cap{text-align:center;font-size:12.5px;color:var(--soft);padding:2px 4px 6px}
+.ib table{width:100%;border-collapse:collapse}.ib th{text-align:left;vertical-align:top;padding:4px 6px;width:40%;font-weight:700}.ib td{padding:4px 6px;vertical-align:top}
+.ib .sec{text-align:center;font-weight:700;background:light-dark(#eaecf0,#2a2d33);padding:3px}
+#toc{display:inline-block;border:1px solid var(--line);background:var(--box);padding:8px 14px 8px 12px;font-size:14px;margin:6px 0 14px;min-width:220px}
+#toc b{display:block;text-align:center;margin-bottom:4px}#toc ol{margin:0;padding-left:20px}#toc li{margin:2px 0}
+.amb{border:1px solid var(--line);border-left:8px solid var(--noteb);background:var(--note);padding:8px 12px;margin:0 0 14px;font-size:14px;overflow:hidden}
+.amb.blu{border-left-color:var(--link);background:var(--box)}
+sup.fn a,sup.cn{font-size:11.5px}sup.cn{color:var(--link);font-style:italic;white-space:nowrap}
+#notes ol{font-size:14px}#notes li:target{background:light-dark(#eaf3ff,#1c2a40)}
+.wt{border-collapse:collapse;font-size:14.5px;margin:8px 0 14px;background:var(--box);width:100%}
+.wt th,.wt td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.wt th{background:light-dark(#eaecf0,#2a2d33)}
+.tw{overflow-x:auto;clear:both}
+.quote{border-left:4px solid var(--line);padding:4px 14px;margin:10px 0 14px;font-family:Georgia,serif;font-size:16.5px;background:var(--box)}
+#cats{clear:both;border:1px solid var(--line);background:var(--box);padding:6px 10px;margin-top:28px;font-size:14px}
+#cats a{margin:0 8px}
+#foot{font-size:12.5px;color:var(--soft);margin-top:14px;border-top:1px solid var(--hair);padding-top:10px}
+article{display:none}
+@media(max-width:600px){.ib{float:none;width:100%;margin:0 0 14px}.ib img{width:62%;margin:6px auto 2px}.ib img.ls{width:100%}.ib img.bs{width:100%}#toc{display:block}.wt{font-size:13px}.wt th,.wt td{padding:5px 6px}}
+</style>
+<main>
+<div class="tabs"><span id="tab">Voce</span><em>Leggi</em></div>
+<h1 id="ttl"></h1>
+<div id="from">Da Crestfallpedia, il compendio di Kai van Elschout.</div>
+<div id="body"></div>
+<div id="notes"></div>
+<div id="cats"></div>
+<div id="foot">Questa voce è stata aggiornata l'ultima volta nei boschi di larici, dopo lo scontro con i ragni giganti. Il testo riporta solo ciò che il compilatore ha visto, sentito o si è fatto raccontare.</div>
+</main>
+</div>
+
+<!-- ============ PAGINE ============ -->
+<style>
+.mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.mp .w{grid-column:1/-1;border:1px solid var(--line);background:var(--box);padding:16px 18px;text-align:center}
+.mp .w h2{border:0!important;margin:0 0 4px!important;font-size:28px!important}
+.mp .w p{margin:0!important;color:var(--soft)}
+.mp section{border:1px solid var(--line);padding:0 14px 10px}
+.mp section>h2{font-size:18px!important;margin:0 -14px 10px!important;padding:5px 12px!important;background:light-dark(#dfe6f2,#26324a);border:0!important;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:700!important}
+.mp section.g>h2{background:light-dark(#e2efe0,#22331f)}
+.mp section.o>h2{background:light-dark(#f6e8d6,#3a2c1b)}
+.mp img.vt{float:left;width:110px;aspect-ratio:3/4;object-fit:cover;object-position:top;margin:0 12px 6px 0;border:1px solid var(--line)}
+.crew{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.crew a{font-size:13.5px;text-align:center;line-height:1.25}
+.crew img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;border:1px solid var(--line);margin-bottom:3px}
+@media(max-width:760px){.mp{grid-template-columns:1fr}.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+<article data-s="prefazione" data-t="Prefazione del compilatore" data-c="">
+<div class="hat">Questa pagina è scritta in prima persona. È l'unica: tutte le altre voci sono in terza persona, per le ragioni spiegate qui sotto.</div>
+<p>Mi chiamo <a href="#kai-van-elschout">Kai van Elschout</a>. Ho cinquantadue anni, sono ottico, ho inventato il telescopio e ho perso tutto il resto. Questo compendio è il mio diario, ordinato come un'enciclopedia perché è l'unico modo in cui so tenere in ordine i pensieri.</p>
+<h2>Perché scrivo</h2>
+<p>La mia memoria se ne va. Non tutta insieme: a pezzi. Un nome, una strada, la faccia di qualcuno che conoscevo bene. Certe mattine mi sveglio e devo ricostruire dove sono partendo dalle cose che ho intorno. È cominciato anni fa, prima di Crestfall, prima di tutto questo. L'unica cosa che non si è mai mossa è la forma che vidi attraversare il sole.</p>
+<p>Da quella notte di fuoco sono successe più cose che in dieci anni della mia vita. Sono morte persone che conoscevo. Ho visto cose che non so spiegare. Non voglio che tra un anno siano diventate nebbia. Così le scrivo, tutte, anche quelle che sembrano piccole, perché non so quali mi serviranno.</p>
+<p>Ma non scrivo solo per me. Ho capito presto che quello che ci è successo è molto più grande di noi. Una setta che esiste da trent'anni, sette oggetti forgiati per qualcosa che nessuno di noi conosce, un villaggio cancellato in una notte, lettere che parlano di debiti e di eredi. Noi ci siamo finiti dentro per caso: un ottico, un musicista, un soldato, un cacciatore, un drow di passaggio e una guardia. Nessuno ci ha scelti, eppure adesso ci siamo.</p>
+<p>Qualcuno deve lasciarne una testimonianza. Se finirà male, voglio che resti scritto cosa è successo, chi c'era e cosa abbiamo fatto, nel bene e nel male. Se finirà bene, voglio che resti scritto quanto ci è mancato poco. Per questo le voci sono in terza persona, anche quella su di me: non sono il racconto di un vecchio, sono il resoconto di un testimone, il più onesto che riesca a fare.</p>
+<p>Dove non so una cosa, scrivo che non la so. Dove una cosa me l'hanno raccontata, scrivo chi. Dove ho un sospetto, lo metto in una nota. Le pagine che non riesco ancora a scrivere restano in rosso.</p>
+<h2>L'anello</h2>
+<p>Porto al dito un anello di ossidiana grigia che non si toglie. Si chiama <a href="#accidia">Accidia</a>, almeno così abbiamo deciso di chiamarlo. Da quando lo porto la mia testa funziona meglio di quanto abbia fatto da anni: costruisco congegni che non avrei saputo nemmeno disegnare, ricordo formule che avevo perso.</p>
+<p>Ed è proprio questo che mi spaventa. Non so quanto della mia lucidità sia mia e quanto sia sua. Se un giorno riuscirò a liberarmene, ho paura che si porti via anche quello che mi ha restituito, e magari qualcosa in più. Se succederà, questo compendio sarà la mia memoria. Per questo lo scrivo adesso, finché la mano è ferma.</p>
+<h2>Cosa penso dei Doni</h2>
+<p>Penso che dovremmo restituirli.</p>
+<p>Non li abbiamo scelti. Li abbiamo presi per sbaglio, in una notte in cui avremmo afferrato qualunque cosa pur di non morire. Non sono nostri. Qualcuno li ha forgiati, qualcuno li ha portati per trent'anni, e qualcuno adesso li cerca. Chi porta un Dono, dice la lettera, «porta ciò che non gli appartiene». Su questo, e solo su questo, sono d'accordo con chi l'ha scritta.</p>
+<p>So anche chi li cerca, e so cosa ha fatto a Crestfall. Questa è la parte che non so risolvere.<sup class="fn" data-n="Ogni volta che arrivo qui chiudo il taccuino e vado a dormire. Il che, con questo anello al dito, è forse la risposta più onesta che posso dare."></sup></p>
+<h2>Cosa ne pensano gli altri</h2>
+<p>Non tutti la pensano come me. Anzi, quasi nessuno.</p>
+<div class="tw"><table class="wt">
+<tr><th>Chi</th><th>Cosa ne pensa, per quel che vedo</th></tr>
+<tr><td><a href="#milo-bottavera">Milo</a></td><td>È contento di averlo. Credo che per tutta la vita sia stato preso poco sul serio, trattato come uno che suona per due monete. Con la fiaschetta in mano, per la prima volta, si sente forte. Non lo dice così, ma si vede da come cammina.</td></tr>
+<tr><td><a href="#dex-star">Dex</a></td><td>È contento di averlo. Lo vede come uno strumento: con l'elmo vuole estirpare il male, punire chi lo merita, ripulire queste terre. Non dubita che sia la cosa giusta. Questo mi preoccupa più del suo elmo.</td></tr>
+<tr><td><a href="#dilanor">Dilanor</a></td><td>È contento di averlo e non lo nasconde. Dice che è grazie allo spadone se è così forte, e che lo userà fino in fondo per vendicare Crestfall e chi è morto. Non credo che ascolti nessuno su questo punto.</td></tr>
+<tr><td><a href="#chrome-hearts">Chrome</a></td><td>Non lo so. Non lo ha detto, e io non riesco a leggerglielo in faccia. Guarda il mondo attraverso quelle lenti viola come se lo vedesse per la prima volta.</td></tr>
+<tr><td><a href="#vael-thar">Vael'Thar</a></td><td>Non ne ha mai parlato con me. Ora non è nemmeno con noi.</td></tr>
+</table></div>
+<p>Io resto in minoranza, e lo annoto. Forse hanno ragione loro. Forse è l'anello che mi fa desiderare di non fare niente, nemmeno combattere per tenerlo.</p>
+<h2>Come leggere questo compendio</h2>
+<ul>
+<li>Si comincia dalla <a href="#pagina-principale">Pagina principale</a> o dalla <a href="#cronaca">Cronaca del viaggio</a>.</li>
+<li>I collegamenti blu portano alle voci che ho scritto. Quelli rossi a voci che non sono ancora in grado di scrivere.</li>
+<li>I numeri tra parentesi quadre sono le mie note: pensieri, dubbi, cose che non voglio dimenticare.</li>
+<li>Quando trovate scritto <i>[senza fonte]</i> vuol dire che l'ho sentito dire e non l'ho potuto verificare.</li>
+</ul>
+<p style="text-align:right;font-family:Georgia,serif;font-style:italic">Kai van Elschout, nei boschi di larici</p>
+</article>
+
+<style>
+.sk{display:block;width:100%;aspect-ratio:1;color:light-dark(#3a2c1c,#dccfb4);background:light-dark(#f3ecdd,#2a251d);border:1px solid var(--line);margin:4px 0 2px}
+.skcap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);padding:2px 4px 6px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.bimg{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;margin-bottom:4px;border:1px solid var(--line)}
+.bgrid a{display:block;border:1px solid var(--line);background:var(--box);padding:6px;text-align:center;color:var(--ink);text-decoration:none}
+.bgrid a:hover{border-color:var(--link)}.bgrid b{display:block;font-family:Georgia,serif;font-weight:400;font-size:17px;color:var(--link)}.bgrid small{color:var(--soft);font-size:12.5px}
+.lib{border-left:4px solid var(--line);background:var(--box);padding:8px 14px;margin:8px 0 14px}
+.lib p:last-child{margin-bottom:0!important}
+</style>
+<article data-s="pagina-principale" data-t="Pagina principale" data-c="">
+<div class="mp">
+<div class="w"><h2>Benvenuti su Crestfallpedia</h2><p>Il compendio di ciò che sappiamo dalla notte della Festa della Luna. <span id="nvoci"></span> voci, scritte da chi non vuole dimenticarle.</p><p style="margin-top:8px!important;color:var(--ink)!important">Prima di tutto, leggete la <a href="#prefazione"><b>prefazione del compilatore</b></a>.</p></div>
+<section><h2>Voce in vetrina</h2>
+<img class="vt" src="img/kai.webp" alt="Kai van Elschout">
+<p><b><a href="#doni-dei-peccati">Doni dei Peccati</a></b>. Sette oggetti, uno per ogni peccato capitale, custoditi in una <a href="#caverna-dei-doni">caverna</a> vicino a <a href="#crestfall">Crestfall</a>. Chi li tocca per primo ne diventa il portatore e si sveglia più forte. Non si possono abbandonare: tornano da soli. Il <a href="#culto-del-peccato">Culto del Peccato</a>, che ha distrutto Crestfall, li rivuole indietro, e del destino di chi li porta dice di non curarsi.</p>
+<p>Cinque Doni sono stati presi dalla compagnia di cui fa parte il compilatore; un sesto da <a href="#dilanor">Dilanor</a>. Il settimo, l'<a href="#avarizia">Avarizia</a>, non è mai stato visto. <a href="#doni-dei-peccati">Continua →</a></p>
+</section>
+<section class="g"><h2>Nelle notizie</h2>
+<ul>
+<li>La compagnia distrugge un nido di <a href="#ragni-giganti">ragni giganti</a> nei <a href="#boschi-di-larici">boschi di larici</a>. <a href="#dex-star">Dex Star</a> cade, viene curato.</li>
+<li>Una scritta nascosta nella <a href="#lettera-della-palude">lettera della palude</a>, leggibile solo con le lenti di <a href="#chrome-hearts">Chrome</a>, indica un percorso dal larice annerito.</li>
+<li><a href="#dilanor">Dilanor</a> e <a href="#dado">Dado</a> dispersi nell'incendio di una gola. <a href="#vael-thar">Vael'Thar</a> lascia il gruppo verso est.</li>
+<li>Al <a href="#il-forte">Forte</a> il verdetto sul <a href="#caso-della-banca">caso della banca</a> è rinviato in attesa delle testimonianze di Kai e Milo.</li>
+</ul></section>
+<section class="o"><h2>Lo sapevi che…</h2>
+<ul>
+<li>…che strappare la <a href="#campane-del-culto">campana</a> a un cultista lo uccide, ma per pochi istanti lo restituisce lucido?</li>
+<li>…che l'acqua della <a href="#fonte-sacra">Fonte sacra</a> distrugge le campane del culto?</li>
+<li>…che il «fantasma di fuoco» del <a href="#il-forte">Forte</a> era un lenzuolo incendiato da una lente?</li>
+<li>…che <a href="#milo-bottavera">Milo Bottavera</a> ha battuto uno gnomo delle profondità al sesto giro di <a href="#dragone-beone">Dragone Beone</a>?</li>
+<li>…che i <a href="#neglin">Neglin</a> erano creduti estinti dalla famiglia di Dex Star?</li>
+<li>…che a le <a href="#neglin">Neglins</a> le piace le Neglins?</li>
+</ul></section>
+<section><h2>La compagnia</h2>
+<div class="crew">
+<a href="#kai-van-elschout"><img src="img/kai.webp" alt="">Kai</a>
+<a href="#milo-bottavera"><img src="img/milo.webp" alt="">Milo</a>
+<a href="#dex-star"><img src="img/dex.webp" alt="">Dex</a>
+<a href="#chrome-hearts"><img src="img/chrome.webp" alt="">Chrome</a>
+<a href="#vael-thar"><img src="img/vaelthar.webp" alt="">Vael'Thar</a>
+<a href="#dilanor"><img src="img/dilanor.webp" alt="">Dilanor</a>
+</div></section>
+<section class="g"><h2>Portali</h2>
+<ul>
+<li><a href="#categoria-luoghi">Luoghi</a>: da <a href="#crestfall">Crestfall</a> ai <a href="#boschi-di-larici">larici</a></li>
+<li><a href="#categoria-culto">Culto del Peccato</a>: <a href="#creditore">Creditore</a>, <a href="#tesoriere">Tesoriere</a>, campane</li>
+<li><a href="#categoria-personaggi">Personaggi</a> e <a href="#personaggi-minori">personaggi minori</a></li>
+<li><a href="#categoria-creature">Creature</a> affrontate</li>
+<li><a href="#cronaca">Cronaca del viaggio</a></li>
+</ul></section>
+</div>
+</article>
+
+<article data-s="kai-van-elschout" data-t="Kai van Elschout" data-c="Personaggi|Compagnia|Portatori dei Doni">
+<aside class="ib"><div class="h">Kai van Elschout</div><img src="img/kai.webp" alt="Kai van Elschout"><div class="cap">Kai con il bastone ferrato e lo scudo</div><table>
+<tr><th>Razza</th><td>Umano</td></tr><tr><th>Età</th><td>52 anni</td></tr><tr><th>Nascita</th><td><a href="#haugestadt">Haugestadt</a></td></tr><tr><th>Mestiere</th><td>Ottico, inventore, riparatore di strumenti</td></tr><tr><th>Arte</th><td>Artefice (Artigliere)</td></tr><tr><th>Dono</th><td><a href="#accidia">Accidia</a></td></tr><tr><th>Lingue</th><td>Comune, Elfico</td></tr></table></aside>
+<p><b>Kai van Elschout</b> è un ottico e inventore umano originario di <a href="#haugestadt">Haugestadt</a>, compilatore di questo compendio (vedi la <a href="#prefazione">prefazione</a>). Viveva a <a href="#crestfall">Crestfall</a> riparando strumenti quando il villaggio fu distrutto, la notte della <a href="#festa-della-luna">Festa della Luna</a>. È il portatore dell'<a href="#accidia">Accidia</a>.<sup class="fn" data-n="Scrivo di me in terza persona di proposito. Un giorno potrei rileggere questa voce senza ricordare di averla scritta."></sup></p>
+<h2>Biografia</h2>
+<h3>Haugestadt</h3>
+<p>Ottico di mestiere, Kai è l'inventore del telescopio. Il progetto gli fu sottratto da <a href="#ugur-kaldin">Ugur Kaldin</a>, membro di una famiglia ricca e influente. Kai perse la causa e con essa il denaro, la reputazione, il lavoro e il matrimonio.</p>
+<h3>Crestfall</h3>
+<p>Si ritirò a Crestfall, villaggio isolato dell'<a href="#terre-di-confine">High Moor</a>, dove riparava strumenti per chi ne aveva bisogno. Lì conobbe la guardia <a href="#dilanor">Dilanor</a> e, in una sala da gioco, <a href="#milo-bottavera">Milo Bottavera</a>.</p>
+<h3>La forma sul sole</h3>
+<p>Anni prima, osservando con il telescopio, Kai vide una forma scura attraversare il disco del sole. Non ne trovò mai una spiegazione. La sua memoria si deteriora, ma quel ricordo resta intatto. Nel 1492 la rivide tra le stelle, e si convinse che non fosse un fenomeno del cielo ma qualcosa che stava dall'altra parte, e che lo aveva notato. Aveva deciso di partire per capirlo prima di dimenticare; l'attacco a Crestfall ha deciso per lui.<sup class="fn" data-n="Non ne ho parlato con nessuno della compagnia."></sup></p>
+<h2>Con la compagnia</h2>
+<ul>
+<li>Nella <a href="#caverna-dei-doni">caverna</a> tocca l'anello di ossidiana grigia e si sveglia capace di costruire congegni che lanciano magia.</li>
+<li>Nella <a href="#radura-del-rituale">radura del rituale</a> decifra la pagina di diario consegnata dal cultista morente.</li>
+<li>Nella <a href="#palude">palude</a> cade nel torrente di sangue e vomita. Al ponte scioglie due melme grigie con un solo globo di fuoco.</li>
+<li>Nella notte del <a href="#caso-della-banca">caso della banca</a> sorveglia <a href="#kalista">Kalista</a>, prepara una trappola e si finge ubriaco; una guardia lo scaccia con un calcio.</li>
+<li>Sull'<a href="#isola-dei-rossi">isola dei rossi</a> si traveste da cultista e monta il cannone durante il canto.</li>
+<li>Trova e legge ad alta voce la <a href="#lettera-della-palude">lettera della palude</a>.</li>
+</ul>
+<h2>Congegni</h2>
+<p>Gli incantesimi di Kai passano da strumenti di sua costruzione: una clessidra che spara fulmini, una sfera di vetro che esplode in fuoco, una palla di ghiaccio, un cannocchiale che spruzza acido, una mano meccanica, una siringa curativa. Dopo un sogno ricevette le istruzioni per modificare il cannocchiale: il suo telescopio è ora un <b>cannone</b> che si monta sul campo e protegge il gruppo, anche con un getto di fiamme. Gli <a href="#hobgoblin">hobgoblin</a> del pedaggio lo distrussero una volta; fu ricostruito il giorno stesso.</p>
+<h2>Sogni</h2>
+<p>Al <a href="#il-forte">Forte</a> sognò i corpi erranti e una nube; dalla nube un uomo gli corse incontro con una lettera in mano, poi si fermò. L'identità dell'uomo è sconosciuta.</p>
+<h2>Gesta</h2>
+<p class="hatnote"><i>Il compilatore ha scritto questa sezione su di sé solo perché i compagni hanno insistito.</i></p>
+<p>Quando il fuoco scese su <a href="#crestfall">Crestfall</a>, Kai van Elschout non era un guerriero: era un ottico caduto in disgrazia che riparava lenti in un villaggio di confine. Fuggito con gli altri nella <a href="#caverna-dei-doni">caverna</a>, posò la mano sull'anello di ossidiana grigia. Da quel giorno le sue mani non costruiscono più soltanto strumenti, ma congegni che sputano fulmini, fuoco e ghiaccio.</p>
+<p>Al <a href="#palude">ponte del corriere</a>, mentre <a href="#dilanor">Dilanor</a> era stretto tra tre morti che camminano e le <a href="#melma-grigia">melme grigie</a> gli strisciavano addosso, Kai lanciò una sola sfera di vetro: il fuoco che ne nacque sciolse entrambe le melme e riaprì la strada. Sull'<a href="#isola-dei-rossi">isola dei rossi</a>, travestito da cultista in mezzo ai nemici, montò il suo cannone mentre il canto saliva; quando scoppiò la battaglia, fu la sua voce, alta sopra il frastuono, a richiamare Dilanor nella mischia. Gli hobgoblin del pedaggio gli distrussero il telescopio, e lui lo ricostruì prima del tramonto. Nella <a href="#radura-del-rituale">radura del rituale</a>, nei <a href="#i-boschi">Boschi</a>, un cultista morente consegnò alla compagnia una pagina di diario scritta in cifra: fu Kai, chino su quelle righe, a spezzarne il codice e a rivelare ai compagni che cosa nascondeva, i sette peccati, l'entità venerata dal culto e i Doni. Fu ancora lui a trovare la <a href="#lettera-della-palude">lettera della palude</a> e a leggerla ai compagni. Nei <a href="#boschi-di-larici">larici</a>, quando <a href="#dex-star">Dex</a> cadde sotto i <a href="#ragni-giganti">ragni</a>, fu la siringa di Kai a rimetterlo in piedi.</p>
+<h2>Aneddoti</h2>
+<ul>
+<li>Al Forte prese la stanza più cara che si potesse permettere solo perché aveva una finestra verso il cielo. Quella notte era nuvoloso.</li>
+<li>Durante il torneo di Dragone Beone era sdraiato nel fango davanti alla fucina, con una bottiglia vuota costruita apposta per sembrare ubriaco. La guardia che lo scacciò gli consigliò di bere meno.</li>
+</ul>
+</article>
+
+<article data-s="milo-bottavera" data-t="Milo Bottavera" data-c="Personaggi|Compagnia|Portatori dei Doni">
+<aside class="ib"><div class="h">Milo Bottavera</div><img src="img/milo.webp" alt="Milo Bottavera"><div class="cap">Milo con il flauto e Dado</div><table>
+<tr><th>Razza</th><td>Tiefling</td></tr><tr><th>Età</th><td>Circa 20 anni</td></tr><tr><th>Mestiere</th><td>Musicista, intrattenitore</td></tr><tr><th>Arte</th><td>Bardo (spiriti)</td></tr><tr><th>Dono</th><td><a href="#gola">Gola</a></td></tr><tr><th>Lingue</th><td>Comune, Halfling, Orchesco</td></tr><tr><th>Compagno</th><td><a href="#dado">Dado</a></td></tr></table></aside>
+<p><b>Milo Bottavera</b> è un musicista tiefling, giocatore d'azzardo, arrivato a <a href="#crestfall">Crestfall</a> da vagabondo qualche anno prima dell'attacco. È il portatore della <a href="#gola">Gola</a>.</p>
+<h2>Cosa si sa</h2>
+<p>Il compilatore lo conobbe in una sala da gioco e non ne sa molto di più: suona molti strumenti, gioca e perde, e si diverte a provocare. Della sua famiglia e delle sue origini non ha mai parlato. Non sopporta <a href="#dex-star">Dex Star</a>, che a sua volta non sopporta lui.</p>
+<h2>Con la compagnia</h2>
+<ul>
+<li>Perde il cane <a href="#dado">Dado</a> la notte dell'attacco; lo ritrova al <a href="#il-forte">Forte</a> insieme a <a href="#dilanor">Dilanor</a>, che quella notte Dado aveva salvato.</li>
+<li>Al Forte risolve per <a href="#fiordaliso">Fiordaliso</a> l'enigma della capra, del cane e dei cavoli, vince il torneo di <a href="#dragone-beone">Dragone Beone</a> e, ubriaco, finisce in mano alle guardie dopo essersi presentato alle stalle gridando di essere un eroe.</li>
+<li>Nella <a href="#palude">palude</a> infilza uno stigeo come uno spiedino e prende l'ametista dei lucertoloidi.</li>
+<li>Ideatore del piano dell'<a href="#isola-dei-rossi">isola dei rossi</a>: si presenta in costume da cultista, convince l'Officiante a far combattere e poi uccidere i propri zombi, e dà il segnale con un boato magico che Dilanor non capisce.</li>
+</ul>
+<h2>Musica e spiriti</h2>
+<p>Suona flauto, dulcimer, tamburo, corno e il liuto «All In», dipinto da lui come una roulette. Le sue melodie feriscono la mente o esplodono come tuono. Dopo la palude i suoi canti chiamano gli spiriti: in uno scontro lo hanno teletrasportato, in un altro è comparso il fantasma di una donna bellissima che lo ha accarezzato e guarito.</p>
+<h2>Citazioni</h2>
+<div class="quote">«Ma non lo vedi? Dado è un cane magico, parla.»</div>
+<div class="quote">«Pensi che queste cose mi tocchino, veramente?»<sup class="fn" data-n="Detto a Dex, poco prima di mettersi a piangere di nascosto. Ho visto tutto."></sup></div>
+<h2>Gesta</h2>
+<p>Prima dell'attacco Milo Bottavera era soltanto un musicista che perdeva ai dadi nelle sale da gioco di <a href="#crestfall">Crestfall</a>, e nessuno lo prendeva sul serio. La notte della <a href="#festa-della-luna">Festa della Luna</a> perse tutto, perfino il suo cane; dalla <a href="#caverna-dei-doni">caverna</a> uscì con il Dono della <a href="#gola">Gola</a> e con una musica che ferisce la mente e scoppia come il tuono.</p>
+<p>Al <a href="#il-forte">Forte</a> sciolse l'enigma che <a href="#fiordaliso">Fiordaliso</a> poneva a tutti e vinse il torneo di <a href="#dragone-beone">Dragone Beone</a> contro i bevitori più duri delle <a href="#terre-di-confine">Terre di Confine</a>. Nella <a href="#palude">palude</a> trafisse uno <a href="#stigei">stigeo</a> in volo con lo stocco. La sua impresa più grande fu sull'<a href="#isola-dei-rossi">isola dei rossi</a>: fu lui a ideare il piano, a presentarsi in costume da cultista davanti all'<a href="#l-officiante">Officiante</a> e a convincerlo, con la sola parola, a mandare i propri zombi a combattere tra loro e a distruggersi. Poi diede il segnale con un boato che scosse l'isola. Da allora, quando canta, rispondono gli spiriti: una volta lo hanno portato via dal pericolo in un battito di ciglia, un'altra è apparsa una donna di luce a curargli le ferite.</p>
+<h2>Aneddoti</h2>
+<ul>
+<li>Nella palude infilzò l'ultimo stigeo con lo stocco e lo mostrò a Vael'Thar come uno spiedino. Vael'Thar non apprezzò.</li>
+<li>Appena vede qualcosa che luccica corre a prenderlo. Ai lucertoloidi è bastato puntargli le lance per farlo fermare, ma solo per un po'.</li>
+<li>Ai cancelli del Forte, ubriaco, si mise in posa e gridò «lasciatemi, io sono un eroe» alle guardie che lo portavano via.</li>
+<li>Durante i turni di guardia sull'isolotto non si alzò per il suo. Dilanor glielo rinfacciò tutta la mattina.</li>
+</ul>
+</article>
+
+<article data-s="dex-star" data-t="Dex Star" data-c="Personaggi|Compagnia|Portatori dei Doni">
+<aside class="ib"><div class="h">Dex Star</div><img src="img/dex.webp" alt="Dex Star"><div class="cap">Dex con spada e scudo</div><table>
+<tr><th>Razza</th><td>Aasimar</td></tr><tr><th>Età</th><td>Circa 20 anni</td></tr><tr><th>Origine</th><td><a href="#secomber">Secomber</a></td></tr><tr><th>Mestiere</th><td>Soldato</td></tr><tr><th>Arte</th><td>Paladino (vendetta)</td></tr><tr><th>Dono</th><td><a href="#ira">Ira</a></td></tr></table></aside>
+<p><b>Dex Star</b> è un giovane soldato aasimar di <a href="#secomber">Secomber</a>, stanziato a <a href="#crestfall">Crestfall</a> al momento dell'attacco. È il portatore dell'<a href="#ira">Ira</a> e il membro più rigoroso della compagnia.</p>
+<h2>Origini</h2>
+<p>Viene da una famiglia di guerrieri di Secomber che in passato diede la caccia ai <a href="#neglin">Neglin</a>; la famiglia li credeva sterminati. Per questo Dex li odia più di qualsiasi altro nemico. Lo ha raccontato al castellano <a href="#winvarle">Winvarle</a> il giorno dell'arrivo al <a href="#il-forte">Forte</a>.</p>
+<h2>A Crestfall</h2>
+<p>Era una delle quattro reclute mandate a presidiare il villaggio dal feudatario della zona. Si allenava e pattugliava i dintorni. Era amico di <a href="#aldric">Aldric</a>, la cui morte gli pesa ancora.</p>
+<h2>Con la compagnia</h2>
+<ul>
+<li>Nella <a href="#caverna-dei-doni">caverna</a> colpisce con un pugno <a href="#vael-thar">Vael'Thar</a>, che rifiutava di obbedire.</li>
+<li>Nell'imboscata di <a href="#pral">Pral</a> fa esplodere un bandito con una punizione di tuono. Getta nella <a href="#fonte-sacra">Fonte sacra</a> la campana di Pral.</li>
+<li>Nel <a href="#caso-della-banca">caso della banca</a> sorprende <a href="#yvette">Yvette</a>, le risparmia la vita e la consegna alle guardie. Rimprovera <a href="#quink">Quink</a> per gli interessi. Testimonia al processo.</li>
+<li>Con <a href="#chrome-hearts">Chrome</a> uccide due Neglin all'<a href="#isola-dei-rossi">isola dei rossi</a> e raggiunge il gruppo nei <a href="#boschi-di-larici">larici</a>.</li>
+<li>Contro i <a href="#ragni-giganti">ragni giganti</a> resta impigliato nella tela, affronta da solo due ragni e cade; lo cura Kai.<sup class="fn" data-n="La sua spada brillava meno del solito. Non gliel'ho detto."></sup></li>
+</ul>
+<h2>Gesta</h2>
+<p>Dex Star arrivò a <a href="#crestfall">Crestfall</a> come una delle quattro reclute mandate a difendere il villaggio. La notte dell'attacco vide cadere quello che doveva proteggere, e il suo amico <a href="#aldric">Aldric</a>. Dalla <a href="#caverna-dei-doni">caverna</a> uscì con il Dono dell'<a href="#ira">Ira</a>, e con la volontà di non lasciare più che il male restasse impunito.</p>
+<p>Nell'imboscata del brigante <a href="#pral">Pral</a> la sua lama si caricò di tuono e il bandito che aveva davanti esplose. Fu lui a gettare la campana del culto nelle acque della <a href="#fonte-sacra">Fonte sacra</a>. Nella notte del <a href="#caso-della-banca">caso della banca</a> scoprì il ladro, e quando si trovò davanti <a href="#yvette">Yvette</a> scelse la giustizia invece della spada: la consegnò viva alle guardie e testimoniò per lei. Sull'<a href="#isola-dei-rossi">isola dei rossi</a>, accanto a <a href="#chrome-hearts">Chrome</a>, abbatté due <a href="#neglin">Neglin</a>, le creature a cui la sua famiglia dava la caccia da generazioni. Nei <a href="#boschi-di-larici">larici</a>, prigioniero della tela, affrontò da solo due <a href="#ragni-giganti">ragni giganti</a> per tenerli lontani dai compagni, e combatté finché non cadde.</p>
+<h2>Aneddoti</h2>
+<ul>
+<li>Durante l'incontro con l'avventuriera fu l'unico a dirle la verità su Crestfall. Lei gli diede delle monete. Milo, che aveva raccontato una storia molto migliore, non ricevette nulla.</li>
+<li>Da Ruckus disse la verità sul «fantasma di fuoco» e ottenne lo sconto.</li>
+<li>Tirò un pugno a Milo che faceva lo stupido nella capanna di Xanthe, e subito dopo lo curò con l'imposizione delle mani.</li>
+<li>Nei larici disse a Milo che Fiordaliso era molto triste per lui e che lui e Chrome l'avevano consolata. Era falso.</li>
+</ul>
+</article>
+
+<article data-s="chrome-hearts" data-t="Chrome Hearts" data-c="Personaggi|Compagnia|Portatori dei Doni">
+<aside class="ib"><div class="h">Chrome Hearts</div><img src="img/chrome.webp" alt="Chrome Hearts"><div class="cap">Chrome nei boschi</div><table>
+<tr><th>Razza</th><td>Kalashtar</td></tr><tr><th>Età</th><td>Tra 25 e 30 anni</td></tr><tr><th>Origine</th><td>I boschi</td></tr><tr><th>Mestiere</th><td>Guardiacaccia</td></tr><tr><th>Arte</th><td>Ranger</td></tr><tr><th>Dono</th><td><a href="#invidia">Invidia</a></td></tr></table></aside>
+<p><b>Chrome Hearts</b> è un cacciatore kalashtar, guardiacaccia di <a href="#crestfall">Crestfall</a>. È il portatore dell'<a href="#invidia">Invidia</a>.</p>
+<h2>Cosa si sa</h2>
+<p>Viene dai boschi, dove è vissuto come un selvaggio. A Crestfall faceva da guardiacaccia. Parla poco con le persone e molto con gli animali.<sup class="fn" data-n="Abbiamo parlato poco, noi due. Questa voce resterà breve finché non sarà lui a raccontare."></sup></p>
+<h2>Con la compagnia</h2>
+<ul>
+<li>La sera della <a href="#festa-della-luna">Festa della Luna</a> viene sorpreso a barare e tira fuori un coltello; <a href="#dilanor">Dilanor</a> lo butta fuori dalla locanda.</li>
+<li>Durante la fuga guida il gruppo fino alla <a href="#caverna-dei-doni">caverna</a>.</li>
+<li>Parla con il cervo della Fonte, con l'<a href="#orsogufo">orsogufo</a> e con i corvi della palude. Tratta in lingua goblin con i <a href="#bugbear">bugbear</a>, che non gli credono: ne esce quasi morto.</li>
+<li>Uccide il Neglin del rituale e, con <a href="#dex-star">Dex</a>, altri due all'<a href="#isola-dei-rossi">isola dei rossi</a>.</li>
+<li>Al processo di <a href="#yvette">Yvette</a> testimonia di averla vista entrare in banca. Poi si offre di andare a cercare Kai e Milo.</li>
+<li>Attraverso le lenti legge, nella <a href="#lettera-della-palude">lettera della palude</a>, righe invisibili a tutti gli altri.</li>
+</ul>
+<h2>Combattimento</h2>
+<p>Combatte con due sciabole e un arco lungo. È stato visto infilarsi sotto un bugbear per colpirlo alla schiena e piantare una freccia nella testa di un ragno dopo un salto all'indietro.</p>
+<h2>Gesta</h2>
+<p>Chrome Hearts è cresciuto nei boschi, e i boschi lo riconoscono. La notte dell'attacco, mentre <a href="#crestfall">Crestfall</a> bruciava e la compagnia correva nel buio senza sapere dove andare, fu lui a trovare la strada e a guidarli fino alla <a href="#caverna-dei-doni">caverna</a>. Ne uscì con il Dono dell'<a href="#invidia">Invidia</a>.</p>
+<p>Parla con le bestie come gli altri parlano tra loro: il cervo della <a href="#fonte-sacra">Fonte sacra</a>, l'<a href="#orsogufo">orsogufo</a> e i corvi della <a href="#palude">palude</a> gli hanno risposto. Andò da solo a trattare con i <a href="#bugbear">bugbear</a> nella loro lingua, e quando non gli credettero tornò indietro quasi morto, ma tornò. Nella <a href="#radura-del-rituale">radura del rituale</a> uccise il <a href="#neglin">Neglin</a> che officiava, e sull'<a href="#isola-dei-rossi">isola dei rossi</a> ne abbatté altri due con <a href="#dex-star">Dex</a>. Lo si è visto scivolare sotto un bugbear per colpirlo alle spalle e piantare una freccia nella testa di un <a href="#ragni-giganti">ragno</a> nel mezzo di un salto all'indietro. Attraverso le sue lenti lesse nella <a href="#lettera-della-palude">lettera</a> righe che nessun altro poteva vedere. Dopo il processo di <a href="#yvette">Yvette</a> fu il primo a offrirsi per andare a cercare i compagni lontani.</p>
+<h2>Aneddoti</h2>
+<ul>
+<li>Al Forte prese con Dex la stanza più povera della locanda. Non si lamentò; disse che era più grande della tana in cui era cresciuto.</li>
+<li>Nella tempesta dei Boschi si riparò in un albero cavo che fu colpito da un fulmine. Ne uscì e si infilò sotto le radici senza dire una parola.</li>
+<li>Contro i ragni dei larici colpì con una raffica di spine un ragno che stava accanto a Milo, e anche Milo. Poco prima Milo aveva fatto lo stesso con lui.</li>
+</ul>
+</article>
+
+<article data-s="vael-thar" data-t="Vael'Thar" data-c="Personaggi|Compagnia|Portatori dei Doni">
+<aside class="ib"><div class="h">Vael'Thar</div><img src="img/vaelthar.webp" alt="Vael'Thar"><div class="cap">Vael'Thar</div><table>
+<tr><th>Razza</th><td>Drow</td></tr><tr><th>Origine</th><td><a href="#underdark">Underdark</a></td></tr><tr><th>Mestiere</th><td>Truffatore<sup class="cn">[senza fonte]</sup></td></tr><tr><th>Arte</th><td>Magia d'ombra, di origine sconosciuta</td></tr><tr><th>Dono</th><td><a href="#lussuria">Lussuria</a></td></tr><tr><th>Stato</th><td>Separato dalla compagnia</td></tr></table></aside>
+<p><b>Vael'Thar</b> è un drow venuto dall'<a href="#underdark">Underdark</a> che gira il mondo vivendo di truffe. Si trovava a <a href="#crestfall">Crestfall</a> la sera della <a href="#festa-della-luna">Festa della Luna</a>. È il portatore della <a href="#lussuria">Lussuria</a>.</p>
+<h2>Cosa si sa</h2>
+<p>Poco. Con il compilatore ha parlato raramente e mai di sé. Che sia un truffatore è opinione diffusa nel gruppo, e lui non la smentisce.<sup class="fn" data-n="Quello che dice va sempre verificato. Anche quando dice cose vere."></sup></p>
+<h2>Con la compagnia</h2>
+<ul>
+<li>Nella <a href="#caverna-dei-doni">caverna</a> si ribella dicendo che finiranno tutti come Aldric; <a href="#dex-star">Dex</a> lo colpisce.</li>
+<li>Al <a href="#il-forte">Forte</a> <a href="#dilanor">Dilanor</a> lo accusa di avere a che fare con l'attacco. Nella notte si ammala di una febbre che nessuno sa spiegare, e resta al tempio a lungo.</li>
+<li>Guarito, una notte un <a href="#neglin">Neglin</a> entra nel tempio; Vael'Thar lo ferisce gravemente e una guardia lo finisce.</li>
+<li>Nella <a href="#palude">palude</a> dice che Dado è «solo ritardato», tenta uno schiaffo a Milo e se lo dà da solo. Sostiene che fosse voluto.</li>
+<li>Prova a rubare il tesoro dei lucertoloidi e viene messo a terra subito.</li>
+<li>Sull'<a href="#isola-dei-rossi">isola dei rossi</a> si traveste da cultista e uccide l'<a href="#l-officiante">Officiante</a> con un'accetta.</li>
+<li>Nei <a href="#boschi-di-larici">larici</a> rifiuta di inseguire la spia e se ne va verso est.</li>
+</ul>
+<h2>Magia</h2>
+<p>La sua magia prende la forma di ombre che si gettano sul bersaglio. Nei colpi più violenti del bersaglio non resta nulla, nemmeno la cenere: è successo a uno gnoll, a un Neglin e a un hobgoblin. Non viene da studi né da preghiere. Il compilatore ha un'ipotesi che preferisce non scrivere.</p>
+<h2>Gesta</h2>
+<p>Vael'Thar è salito dall'<a href="#underdark">Underdark</a> e non ha mai detto a nessuno perché. Si trovava a <a href="#crestfall">Crestfall</a> per caso, la sera della <a href="#festa-della-luna">Festa della Luna</a>, e per caso è sopravvissuto. Dalla <a href="#caverna-dei-doni">caverna</a> uscì con il Dono della <a href="#lussuria">Lussuria</a>. Le sue ombre non lasciano dietro di sé nemmeno la cenere: uno <a href="#gnoll">gnoll</a>, un <a href="#neglin">Neglin</a> e un <a href="#hobgoblin">hobgoblin</a> sono svaniti così.</p>
+<p>Ancora debole per la febbre che lo aveva tenuto a lungo nel tempio del <a href="#il-forte">Forte</a>, una notte si svegliò con un Neglin nella stanza. Si alzò e lo ferì così gravemente che alla guardia accorsa restò solo da finirlo. La sua impresa più grande fu sull'<a href="#isola-dei-rossi">isola dei rossi</a>: travestito da cultista, si avvicinò all'<a href="#l-officiante">Officiante</a> nel mezzo del rito e lo abbatté con un'accetta, mettendo fine alla cerimonia del culto. Nei <a href="#boschi-di-larici">larici</a>, quando la compagnia si divise, prese da solo la strada verso est, come era arrivato.</p>
+<h2>Aneddoti</h2>
+<ul>
+<li>Sull'isolotto prese il turno di guardia di Milo in cambio di una razione, e rimase sveglio quattro ore. Dilanor non apprezzò l'accordo.</li>
+<li>Nella palude ha usato la magia per farsi amico un lucertoloide e un hobgoblin. Col lucertoloide funzionò, finché non provò a rubare.</li>
+<li>Nella locanda del Forte fumò erba pipa con Milo mentre Kai raccontava tutto quello che si era perso durante la febbre. Ascoltò senza interrompere, il che per lui è raro.</li>
+</ul>
+</article>
+
+<article data-s="dilanor" data-t="Dilanor" data-c="Personaggi|Compagnia|Portatori dei Doni|Crestfall">
+<aside class="ib"><div class="h">Dilanor</div><img src="img/dilanor.webp" alt="Dilanor"><div class="cap">Dilanor con lo spadone</div><table>
+<tr><th>Razza</th><td>Mezzo goliath</td></tr><tr><th>Età</th><td>Circa 25 anni</td></tr><tr><th>Origine</th><td><a href="#crestfall">Crestfall</a></td></tr><tr><th>Mestiere</th><td>Guardia</td></tr><tr><th>Arte</th><td>Guerriero, rune di fuoco</td></tr><tr><th>Dono</th><td><a href="#superbia">Superbia</a></td></tr><tr><th>Stato</th><td>Disperso con Dado</td></tr></table></aside>
+<p><b>Dilanor</b> è un guerriero mezzo goliath, guardia di <a href="#crestfall">Crestfall</a> e unico nativo del villaggio nella compagnia. Il compilatore lo conobbe quando arrivò a Crestfall. È il portatore della <a href="#superbia">Superbia</a>.</p>
+<h2>Crestfall</h2>
+<p>Crebbe come guardia sotto <a href="#aldric">Aldric</a>, che per lui fu come un padre e da cui imparò tutto del combattere. Nell'attacco ha perso famiglia, amici e la vita che aveva. Ne uscì vivo, ferito, grazie a <a href="#dado">Dado</a>, il cane di Milo, che lo guidò fuori dal villaggio in fiamme.</p>
+<div class="quote">«Io ho perso tutto, amici, famiglia, la mia vita. Ora non ho più niente da perdere. L'unica cosa che cerco è la vendetta, la testa di chi ha organizzato tutto questo.»</div>
+<h2>Dopo l'attacco</h2>
+<ul>
+<li>Quando la compagnia arriva alla <a href="#caverna-dei-doni">caverna</a>, il piedistallo della Superbia è già vuoto. Al <a href="#il-forte">Forte</a> Dilanor si presenta con lo spadone araldico e con <a href="#dado">Dado</a>, che quella notte lo aveva salvato.</li>
+<li>Uccide <a href="#pral">Pral</a> mentre fugge. Poi dice di sentirsi più forte da solo e parte per la <a href="#palude">palude</a>.</li>
+<li>Nella palude riappare con una lancia che trafigge uno gnoll: «Voi qua». Rifiuta la sua parte della taglia di Pral. Mostra una <a href="#campane-del-culto">campana</a> trovata addosso a uno gnoll, che non la indossava.</li>
+<li>Accetta di unirsi «perché se morite, i Doni finiscono in mani sbagliate. Con me non morirete».</li>
+<li>Sull'<a href="#isola-dei-rossi">isola dei rossi</a> non capisce il segnale di Milo e arriva solo quando Kai lo chiama a gran voce; incatena l'<a href="#l-officiante">Officiante</a> con una runa di fuoco.</li>
+<li>Nei <a href="#boschi-di-larici">larici</a>, durante l'inseguimento della spia, scompare con Dado nell'incendio della gola.</li>
+</ul>
+<h2>Carattere</h2>
+<p>Combatte meglio quando nessuno gli è vicino, e lo sa. A Milo, che gli rimproverava di credersi migliore degli altri, ha risposto: «Pensa piuttosto al tuo di peccato, diavolo». Dice di essersi sentito osservato per tutto il tempo passato nella palude.</p>
+<h2>Gesta</h2>
+<p>Dilanor era una guardia di <a href="#crestfall">Crestfall</a>, cresciuta sotto la spada di <a href="#aldric">Aldric</a>. La notte dell'attacco perse famiglia, amici e casa, e sarebbe morto tra le fiamme se <a href="#dado">Dado</a> non lo avesse trovato e guidato fuori. Quando la compagnia raggiunse la <a href="#caverna-dei-doni">caverna</a>, il piedistallo della <a href="#superbia">Superbia</a> era già vuoto: il Dono lo aveva preso lui. Da quella notte cerca una cosa sola, la testa di chi ha ordinato l'attacco.</p>
+<p>Raggiunse il brigante <a href="#pral">Pral</a> mentre fuggiva e lo uccise. Partì da solo per la <a href="#palude">palude</a>, e lì la compagnia lo ritrovò nel momento in cui la sua lancia trafiggeva uno <a href="#gnoll">gnoll</a>. Al ponte del corriere, circondato da tre zombi e da una melma, tenne la posizione finché Kai e Vael'Thar non gli aprirono un varco. Sull'<a href="#isola-dei-rossi">isola dei rossi</a> legò l'<a href="#l-officiante">Officiante</a> con catene di fuoco runico, impedendogli di fuggire. Nei <a href="#boschi-di-larici">larici</a> corse davanti a tutti all'inseguimento della spia, con Dado al fianco, finché il fuoco della gola non li inghiottì entrambi. Di lui non si sa più nulla.</p>
+<h2>Aneddoti</h2>
+<ul>
+<li>Al ponte del corriere fu circondato da tre zombi e una melma, e ne uscì solo perché Kai sciolse le melme e Vael'Thar liberò un fianco. Non ringraziò nessuno.</li>
+<li>Quando Kai, Milo e Vael'Thar gli chiesero di unirsi, esitò a lungo prima di rispondere.</li>
+<li>Chiese della morte di Aldric con un tono che il compilatore non gli aveva mai sentito.</li>
+</ul>
+</article>
+
+<article data-s="dado" data-t="Dado" data-c="Personaggi|Compagnia">
+
+<p><b>Dado</b> è il cane di <a href="#milo-bottavera">Milo Bottavera</a>. Grigio maculato, magro, zampe lunghe, orecchie morbide. Segue Milo ovunque e si sdraia sui suoi piedi quando suona.</p>
+<h2>Storia</h2>
+<ul>
+<li>Disperso la notte dell'attacco a <a href="#crestfall">Crestfall</a>. Il giorno dopo la compagnia tornò al villaggio distrutto solo per cercarlo.</li>
+<li>Durante l'attacco fu Dado a salvare <a href="#dilanor">Dilanor</a>: lo trovò ferito, quasi senza forze, e lo guidò fuori dal villaggio in fiamme. Da quella notte non gli si è più staccato.</li>
+<li>Dilanor lo riportò a Milo al <a href="#il-forte">Forte</a>. Milo, grato, mise da parte per Dilanor una parte della taglia di Pral.</li>
+<li>Nella <a href="#radura-del-rituale">radura del rituale</a> ebbe paura molto prima degli uomini. Si rifiutò di avanzare e guaì finché non se ne andarono.</li>
+<li>Nella palude Milo gli chiese se attraversare il fosso delle felci. Secondo Milo, Dado rispose.</li>
+<li>Durante l'incendio dei <a href="#boschi-di-larici">larici</a> correva con Dilanor, davanti a tutti. Da allora entrambi sono dispersi.</li>
+</ul>
+<p>Milo sostiene che Dado parli.<sup class="cn">[senza fonte]</sup> Vael'Thar sostiene il contrario, in termini meno gentili.</p>
+
+<h2>Gesta</h2>
+<p>Dado non è un eroe per scelta, ma lo è per i fatti. La notte dell'attacco, mentre <a href="#crestfall">Crestfall</a> bruciava e tutti fuggivano, trovò <a href="#dilanor">Dilanor</a> ferito e senza forze e lo guidò fuori dalle fiamme: senza di lui la compagnia avrebbe perso uno dei suoi guerrieri più forti prima ancora di nascere. Nella <a href="#radura-del-rituale">radura del rituale</a> sentì il pericolo prima di tutti. Nei <a href="#boschi-di-larici">larici</a> correva con Dilanor davanti a tutti, nel fuoco, e con lui è scomparso.</p>
+</article>
+
+<article data-s="aldric" data-t="Aldric" data-c="Personaggi|Crestfall">
+<aside class="ib"><div class="h">Aldric</div><img src="img/aldric.webp" alt="Aldric di ronda a Crestfall"><div class="cap">Aldric di ronda a Crestfall</div><table><tr><th>Età</th><td>44 anni</td></tr><tr><th>Mestiere</th><td>Guardia, ex mercenario</td></tr><tr><th>Figli</th><td>Lena, 9 anni</td></tr><tr><th>Morte</th><td>Notte della <a href="#festa-della-luna">Festa della Luna</a></td></tr></table></aside>
+<p><b>Aldric</b> era una guardia di <a href="#crestfall">Crestfall</a>, ex mercenario. Amico di <a href="#dex-star">Dex Star</a> e maestro di <a href="#dilanor">Dilanor</a>, che lo considerava un padre.</p>
+<h2>Morte</h2>
+<p>La notte dell'<a href="#attacco-a-crestfall">attacco</a> resistette a lungo contro i goblin che tagliavano la strada alla compagnia, finché non cadde. Senza di lui nessuno dei sopravvissuti sarebbe arrivato alla caverna. Quando Dilanor chiese di lui, nella palude, la compagnia gli disse che era morto da eroe.</p>
+<p>Lascia una figlia, Lena, di nove anni, che quella notte si trovava fuori dal villaggio. Dove sia ora non è noto.</p>
+<h2>Racconti</h2>
+<p>Aldric parlava poco di sé. Lo fece una sera d'estate, mentre Kai gli riparava la lanterna della ronda, seduti sul muretto davanti al mulino.</p>
+<ul>
+<li>Per quasi vent'anni combatté a pagamento lungo il Delimbiyr: scorte di carovane, villaggi da difendere, guerre di feudatari che non erano le sue. «Ho visto bruciare abbastanza villaggi da sapere che non ne volevo vedere un altro.»</li>
+<li>Si fermò a Crestfall quando nacque Lena e appese la spada al chiodo, tenendo solo la lancia e lo scudo. Della madre di Lena non parlava mai.</li>
+<li>Prese sotto la sua ala <a href="#dilanor">Dilanor</a> quando era un ragazzino troppo grosso e troppo arrabbiato. «Gli ho insegnato a tenere lo scudo e ad abbassare la testa. Non ha imparato nessuna delle due.»</li>
+<li>Diceva che una guardia si giudica da quante notti tranquille riesce a regalare agli altri, non da quanti nemici abbatte.</li>
+</ul>
+<p>La lanterna, a quanto risulta, non gli fu mai riconsegnata.<sup class="fn" data-n="Doveva essere pronta il giorno dopo la Festa della Luna."></sup></p>
+</article>
+
+<article data-s="winvarle" data-t="Winvarle" data-c="Personaggi|Il Forte">
+<aside class="ib"><div class="h">Winvarle</div><img src="img/winvarle.webp" alt="Il castellano nella fortezza"><div class="cap">Il castellano nella fortezza</div><table><tr><th>Titolo</th><td>Castellano del <a href="#il-forte">Forte</a></td></tr><tr><th>Consiglieri</th><td><a href="#personaggi-minori">Elandra</a>, Dwern (scriba)</td></tr></table></aside>
+<p><b>Winvarle</b> è il castellano del <a href="#il-forte">Forte</a>. Nobile, cortese, sincero, ottimo stratega.</p>
+<h2>Rapporti con la compagnia</h2>
+<ul>
+<li>Accoglie i superstiti di Crestfall e affida loro l'incarico di dare la caccia al <a href="#culto-del-peccato">culto</a>.</li>
+<li>Viene informato da Dex del ritorno dei <a href="#neglin">Neglin</a>.</li>
+<li>Riceve la pagina cifrata del rituale e manda la compagnia in banca a riscuotere la taglia di <a href="#pral">Pral</a>.</li>
+<li>Presiede il processo di <a href="#yvette">Yvette</a> e ne rinvia il verdetto di quattro giorni, in attesa delle testimonianze di Kai e Milo, a cui scrive una lettera.</li>
+</ul>
+<p>Durante il processo è sembrato scoprire per la prima volta come funzionasse la banca della sua stessa rocca.</p>
+<h2>Racconti</h2>
+<p>Raccolti dal compilatore in una lunga cena alla fortezza, nei giorni del caso della banca.</p>
+<ul>
+<li>Figlio cadetto di una famiglia nobile del sud, senza terre da ereditare. Poteva restare a corte; scelse il confine.</li>
+<li>Conosce a memoria gli assedi più famosi delle Western Heartlands e li cita come altri citano i proverbi. Sotto il suo comando il Forte non è mai stato preso.</li>
+<li>Crede che la frontiera si tenga con la giustizia più che con le spade: «Un villaggio che si fida della rocca chiude la porta ai banditi da solo».</li>
+<li>Dopo il processo ha ammesso, quasi divertito: «Conosco ogni pietra delle mura e nessuna riga dei registri».</li>
+</ul>
+</article>
+
+<article data-s="quink" data-t="Quink" data-c="Personaggi|Il Forte">
+<aside class="ib"><div class="h">Quink</div><img src="img/quink.webp" alt="Quink al banco"><div class="cap">Quink al banco</div><table><tr><th>Razza</th><td>Halfling</td></tr><tr><th>Mestiere</th><td>Banchiera del <a href="#il-forte">Forte</a></td></tr><tr><th>Motto</th><td>«I soldi sono soldi»</td></tr></table></aside>
+<p><b>Quink</b> è la banchiera halfling del <a href="#il-forte">Forte</a>. Occhiali, abito di seta, voce bassa, ripete i numeri.</p>
+<p>Presta denaro a una moneta d'oro di interesse al giorno. Fu lei a chiedere alla compagnia di scoprire chi entrasse in banca di notte, indicando come presenti quella notte Yvette, <a href="#kalista">Kalista</a>, <a href="#personaggi-minori">Lenk</a> e <a href="#personaggi-minori">Umbrusk</a>; tre di loro le avevano chiesto un prestito pochi giorni prima. Quando Dex le rimproverò gli interessi, rispose con un discorso da banchiera: il debito va saldato.</p>
+<p>Al processo è emerso che aveva prestato 50 monete a una guardia, oltre il limite di 10 fissato nella rocca. Il castellano l'ha convocata.</p>
+<h2>Racconti</h2>
+<p>Quink non racconta nulla gratis. Quello che segue lo disse al compilatore mentre gli contava la sua parte della taglia di Pral, moneta per moneta.</p>
+<ul>
+<li>Viene da una famiglia di mercanti halfling che giravano le Terre di Confine su un carro. Il padre prestò una somma a un vecchio amico, sulla parola, senza scrivere nulla. L'amico sparì. La famiglia vendette il carro per pagare i debiti; Quink aveva dodici anni.</li>
+<li>«I soldi sono soldi» era la frase del padre, detta il giorno della vendita. Lei ne ha fatto un mestiere.</li>
+<li>Da allora scrive tutto: chi, quanto, quando, con l'ora. Dice che un registro è l'unico amico che non sparisce.</li>
+<li>Ha aperto il banco del Forte con i risparmi di una vita. «I soldati mi odiano. Finché non hanno bisogno di me.»</li>
+</ul>
+</article>
+
+<article data-s="yvette" data-t="Yvette" data-c="Personaggi|Il Forte|Eventi">
+<aside class="ib"><div class="h">Yvette</div><img src="img/yvette.webp" alt="Yvette davanti alla banca"><div class="cap">Yvette davanti alla banca</div><table><tr><th>Mestiere</th><td>Guardia della banca</td></tr><tr><th>Debito</th><td>50 mo, 71 con gli interessi</td></tr><tr><th>Stato</th><td>In cella, in attesa di verdetto</td></tr></table></aside>
+<p><b>Yvette</b> è una guardia della banca del <a href="#il-forte">Forte</a>, protagonista del <a href="#caso-della-banca">caso della banca</a>.</p>
+<p>Suo fratello perse un braccio per mano di <a href="#pral">Pral</a>. Per pagarne la ricrescita, che il curato Fazzir non poteva fare senza costosi materiali, Yvette si indebitò con <a href="#quink">Quink</a> per 50 monete d'oro a una moneta al giorno di interesse. Quando il debito salì, entrò di notte in banca per strappare la pagina del registro. <a href="#dex-star">Dex Star</a>, nascosto sotto gli scaffali, la sorprese.</p>
+<p>Al processo non ha negato: «Ho fatto quello che dovevo fare». Il fratello ha mostrato il braccio nuovo, pallido e tremante.</p>
+<h2>Racconti</h2>
+<p>Riferito da <a href="#dex-star">Dex</a>, che l'ha ascoltata la notte della banca, e da quanto emerso al processo.</p>
+<ul>
+<li>Cresciuta in una fattoria a mezza giornata dal Forte, con il fratello minore Tobin. Morti i genitori, si arruolò per mandare a casa la paga.</li>
+<li>Tobin faceva il carrettiere. Sulla strada incontrò <a href="#pral">Pral</a>, che si prese il carico e il suo braccio destro.</li>
+<li>Senza braccio Tobin non poteva più lavorare. Yvette chiese il prestito il giorno stesso in cui Fazzir le disse il prezzo.</li>
+<li>Lo dice lei stessa: «Faccio la guardia malissimo. Non l'ho mai voluto fare. Volevo solo che mio fratello avesse due mani».</li>
+</ul>
+</article>
+
+<article data-s="xanthe" data-t="Xanthe" data-c="Personaggi|I Boschi">
+<aside class="ib"><div class="h">Xanthe</div><img src="img/xanthe.webp" alt="Xanthe davanti alla sua capanna"><div class="cap">Xanthe davanti alla sua capanna</div><table><tr><th>Razza</th><td>Elfa</td></tr><tr><th>Mestiere</th><td>Eremita, guaritrice</td></tr><tr><th>Dimora</th><td>Una capanna nei <a href="#i-boschi">Boschi</a></td></tr></table></aside>
+<p><b>Xanthe</b> è un'eremita elfa molto anziana che vive nei <a href="#i-boschi">Boschi</a> a nord del <a href="#il-forte">Forte</a>. Odore di corteccia, muschio e fumo dolciastro. Esiliata dal Forte come strega, anche se curò la febbre dei figli di <a href="#oleira">Oleira</a>.</p>
+<p>Diffidente, aprì la porta solo quando la compagnia nominò il culto. Spiegò che la <a href="#campane-del-culto">campana</a> di Pral piega la mente di chi la indossa ma che indossarla non basta, che va distrutta alla <a href="#fonte-sacra">fonte sacra</a> e di seguire il cervo. Avvertì inoltre che nelle paludi si nasconde una <a href="#jacko">spia</a>.<sup class="fn" data-n="Io e Milo avevamo appena mangiato i funghi di Oleira. Ricordo la conversazione a strati."></sup></p>
+<h2>Racconti</h2>
+<p>Raccolti nella capanna di Xanthe. Il compilatore aveva appena mangiato i funghi di Oleira: il resoconto potrebbe essere impreciso.</p>
+<ul>
+<li>Vive nei Boschi da più tempo di quanto il Forte esista. Dice di ricordare quando posarono la prima pietra, e che già allora le mura erano storte.</li>
+<li>Per anni fu la guaritrice dei soldati del Forte. Una notte salvò una sentinella cantando in elfico sulla ferita; la mattina dopo qualcuno disse «strega», e fu abbastanza.</li>
+<li>Non porta rancore al Forte, dice, solo agli uomini che hanno paura delle parole che non capiscono.</li>
+<li>Riconosce le piante dall'odore, gli animali dal passo e le persone da come bussano.</li>
+</ul>
+<p>Disse anche qualcosa sulle stelle che il compilatore vorrebbe ricordare.<sup class="fn" data-n="Non lo ricordo. Devo tornare a chiederglielo."></sup></p>
+</article>
+
+<article data-s="pral" data-t="Pral" data-c="Personaggi|Culto del Peccato">
+<aside class="ib"><div class="h">Pral</div><img src="img/pral.webp" alt="Pral sul sentiero dei Boschi"><div class="cap">Pral sul sentiero dei Boschi</div><table><tr><th>Mestiere</th><td>Bandito</td></tr><tr><th>Taglia</th><td>100 mo</td></tr><tr><th>Morte</th><td>Sentiero dei Boschi, ucciso da <a href="#dilanor">Dilanor</a></td></tr></table></aside>
+<p><b>Pral</b> era il più noto bandito delle terre selvagge intorno al <a href="#il-forte">Forte</a>. Olivastro, magro, pizzetto, lunghi capelli neri e occhi neri, affascinante. Portava al collo una piccola <a href="#campane-del-culto">campana</a>.</p>
+<p>Tese un'imboscata alla compagnia con quattro banditi sul sentiero dei Boschi. Colpito da un incantesimo di Milo, tentò la fuga e fu finito da Dilanor. <a href="#fiordaliso">Fiordaliso</a> portò la sua testa al castellano. La sua campana fu distrutta nella <a href="#fonte-sacra">Fonte sacra</a>. Fu lui a mutilare il fratello di <a href="#yvette">Yvette</a>.</p>
+<h2>Leggende e dicerie</h2>
+<p>Quanto riferito dal castellano Winvarle e quanto si raccontava al Drago Brillo.</p>
+<ul>
+<li>Secondo il castellano rapinava le strade tra Secomber e il Forte da almeno dieci anni. La taglia, nata come poche monete, salì anno dopo anno fino a cento.</li>
+<li>Si diceva che non uccidesse mai chi pagava subito e che, a volte, restituisse un anello o una lettera d'amore «perché certe cose non hanno prezzo».<sup class="cn">[senza fonte]</sup></li>
+<li>Al Drago Brillo giurano che da giovane facesse il cantastorie, e che ballasse con le figlie dei mercanti mentre i suoi uomini svuotavano i carri.<sup class="cn">[senza fonte]</sup></li>
+<li>Nell'ultimo anno era cambiato. Più violento, più rapine, nessuna pietà: è allora che mutilò il fratello di <a href="#yvette">Yvette</a>.</li>
+</ul>
+<p>Il compilatore nota che, a detta di chi lo conosceva, la campanella al collo comparve più o meno nello stesso periodo.<sup class="fn" data-n="Coincidenza? Non credo più alle coincidenze."></sup></p>
+</article>
+
+<article data-s="fiordaliso" data-t="Fiordaliso" data-c="Personaggi|Il Forte">
+<aside class="ib"><div class="h">Fiordaliso</div><img src="img/fiordaliso.webp" alt="Fiordaliso alle stalle"><div class="cap">Fiordaliso alle stalle</div><table><tr><th>Razza</th><td>Halfling</td></tr><tr><th>Mestiere</th><td>Aiutante delle stalle</td></tr><tr><th>Famiglia</th><td>Il padre, stalliere</td></tr></table></aside>
+<p><b>Fiordaliso</b> è una giovane halfling bionda dai capelli ricci, aiutante delle stalle del <a href="#il-forte">Forte</a>. Usa modi di dire sugli animali, a volte sbagliati.</p>
+<ul>
+<li>Portò la testa di <a href="#pral">Pral</a> al castellano attribuendo l'impresa alla compagnia.</li>
+<li>Fermò la compagnia per un picnic sul sentiero dei Boschi. <a href="#milo-bottavera">Milo</a> ci provò, in halfling.</li>
+<li>Al ritorno, Milo risolse per lei il problema della capra, del cane e dei cavoli; lo ringraziò con un abbraccio e un invito per la sera. Quella sera finì con il padre che chiamava le guardie.</li>
+<li>Il padre ha poi venduto alla compagnia due cavalli da tiro e un carretto, a un prezzo altissimo.</li>
+</ul>
+<h2>Racconti</h2>
+<p>Raccontati durante il picnic sul sentiero dei Boschi, tra un panino e una battuta di Milo.</p>
+<ul>
+<li>È nata nelle stalle del Forte e conosce ogni cavallo per nome, anche quelli dei cavalieri di passaggio.</li>
+<li>I modi di dire sugli animali li ha imparati dalla nonna, che li sbagliava apposta per farla ridere. Fiordaliso non lo sa, e li ripete sbagliati con convinzione.</li>
+<li>Sogna di vedere il mare. Nessuno della sua famiglia si è mai allontanato dal Forte più di un giorno di cammino.</li>
+<li>Il padre la sorveglia come un puledro di valore. Lei dice che è perché «chi ha una sola gallina dalle uova d'oro non la lascia mai nel pollaio dei lupi».<sup class="fn" data-n="Credo intendesse il proverbio al contrario. O forse no."></sup></li>
+</ul>
+</article>
+
+<article data-s="oleira" data-t="Oleira" data-c="Personaggi|Il Forte">
+
+<p><b>Oleira</b> è la bottegaia del <a href="#il-forte">Forte</a>, mercante di armi, armature e di tutto ciò che può servire a chi esce dalle mura. Donna energica, con le maniche sempre arrotolate e una matita dietro l'orecchio, conosce il prezzo di ogni chiodo della rocca.</p>
+<h2>La bottega</h2>
+<p>Una stanza lunga e bassa, piena fino al soffitto: lance in rastrelliera, scudi appesi, armature sui manichini, barili di frecce, corde, lanterne. Odore di olio per lame e di cuoio nuovo. Oleira tiene i conti su una lavagna dietro il bancone e cancella i debiti con il gomito quando vengono saldati.</p>
+<h2>Con la compagnia</h2>
+<ul>
+<li>Nella sua bottega fu ritrovato <a href="#dilanor">Dilanor</a>, con Dado e un'armatura appena comprata.</li>
+<li>Ha equipaggiato la compagnia con l'oro trovato nella caverna: scudo per Kai, stocco per Milo, cotta di maglia, scudo e spada per Dex, armatura di cuoio, arco lungo e due sciabole per Chrome, armatura imbottita per Vael'Thar.</li>
+<li>Una <a href="#melma-grigia">melma grigia</a> si era annidata nel suo carro. La compagnia la uccise davanti alla bottega; Oleira la guardò morire con le braccia incrociate e poi chiese chi avrebbe pulito.</li>
+<li>Raccoglieva funghi al margine dei <a href="#i-boschi">Boschi</a> quando mandò la compagnia da Xanthe. A Kai e Milo ne fece assaggiare alcuni. Erano allucinogeni.</li>
+</ul>
+<h2>Famiglia</h2>
+<p>Ha due figli, Derlo e Ulmar, che il compilatore non ha mai visto: sempre «fuori a fare qualcosa». Anni fa li curò da una febbre <a href="#xanthe">Xanthe</a>. Oleira le è grata, ma ne diffida lo stesso. «La gratitudine è una cosa, la fiducia un'altra.»</p>
+
+</article>
+
+<article data-s="kalista" data-t="Kalista" data-c="Personaggi|Il Forte">
+
+<p><b>Kalista</b> è la fabbra nana del <a href="#il-forte">Forte</a>. Capelli scuri legati stretti, avambracci coperti di vecchie bruciature, voce brusca. Forgia le armi della guarnigione e vende solo a chi porta lo stemma della rocca.</p>
+<h2>La fucina</h2>
+<p>Si sente prima di vederla: il martello comincia all'alba e smette quando le guardie lo ordinano. Kalista lavora da sola e non ama gli aiutanti. Dex, che le diede una mano a tirare il mantice, è l'unico che la compagnia sappia ammesso dentro.</p>
+<h2>Nel caso della banca</h2>
+<p>Fu sospettata da tutti. Umbrusk raccontava che non forgiava più armi per il Forte, cosa falsa. Lenk giurava di averla vista uscire a mezzanotte. Kai le preparò una trappola davanti alla porta, in cui cadde una guardia.</p>
+<p>Con Dex, alla fine, ammise la verità: una figura incappucciata, con lo stemma del Forte sul mantello, le aveva comprato una chiave grezza e una lima. Roba da pochi rami; l'incappucciato pagò con una moneta d'oro intera. Lei non fece domande.</p>
+<p>Innocente del furto, è stata multata di una moneta d'oro e non può più vendere chiavi grezze senza registrarle.</p>
+<p>L'identità dell'incappucciato resta sconosciuta.<sup class="fn" data-n="Lo stemma lo portano guardie, sergenti e ufficiali del Forte. Sono molti. Non abbastanza da non trovarlo."></sup></p>
+
+</article>
+
+<article data-s="jacko" data-t="Jacko" data-c="Personaggi|Culto del Peccato">
+<div class="amb">Questa voce riguarda una persona di cui si sa pochissimo. Molte informazioni sono deduzioni del compilatore.</div><aside class="ib"><div class="h">Jacko</div><table><tr><th>Razza</th><td>Halfling</td></tr><tr><th>Aspetto</th><td>Piccolo, incappucciato, un panno rosso</td></tr><tr><th>Fedeltà</th><td>Il <a href="#culto-del-peccato">culto</a></td></tr><tr><th>Stato</th><td>In fuga nei <a href="#boschi-di-larici">larici</a></td></tr></table></aside>
+<p><b>Jacko</b> è il nome della spia che, secondo <a href="#xanthe">Xanthe</a>, si nasconde nelle paludi. La compagnia ritiene che sia l'halfling incappucciato avvistato al suo accampamento.</p>
+<h2>Avvistamenti</h2>
+<ul>
+<li><b>La palude</b>: Dilanor diceva di sentirsi osservato da giorni, di aver visto ombre e sentito rumori. All'alba sull'isolotto la compagnia trovò orme di stivali leggeri tutto intorno al campo, troppo piccole per un uomo. Sul momento pensarono a qualcosa di soprannaturale.</li>
+
+<li><b>L'accampamento</b>: oltre l'isola dei rossi, un riparo piccolo e ordinato, nascosto tra le canne. Dentro, qualche pozione, coperte arrotolate con cura, e una scatola con la <a href="#lettera-della-palude">lettera</a>.</li>
+<li><b>I canneti</b>: mentre Kai leggeva la lettera ad alta voce, un fruscio. Una figura piccola, col cappuccio, metà del volto visibile, li guardò per un istante e scappò. Un halfling. Dilanor: «Inseguiamolo».</li>
+<li><b>I larici</b>: un lampo di rosso tra gli alberi, poi la gola, poi l'incendio. Perso.</li>
+</ul>
+<h2>Ipotesi</h2>
+<p>Il compilatore è convinto che Jacko sia del culto. In che modo, non è chiaro: potrebbe esserne un membro, una spia al suo servizio, o forse proprio il corriere che doveva portare la lettera all'Erede. Le prove però vanno tutte nella stessa direzione: aveva una lettera del culto nel suo accampamento, spiava la compagnia da giorni, e quando è stato scoperto è fuggito. Chi non ha nulla da nascondere non scappa così.<sup class="fn" data-n="Se è del culto, adesso sa chi siamo e quanti Doni portiamo. Questo mi preoccupa più dei ragni."></sup></p>
+</article>
+
+<article data-s="l-officiante" data-t="L'Officiante" data-c="Personaggi|Culto del Peccato">
+
+<p><b>L'Officiante</b> era il capo dei cultisti dell'<a href="#isola-dei-rossi">isola dei rossi</a>. Un uomo rasato, alto, con una veste rossa più scura di quella dei suoi seguaci e una campana più pesante al collo. Il titolo viene da come lo chiamavano i goblin della palude.</p>
+<h2>Il regalo</h2>
+<p>I goblin della palude gli stavano portando un regalo: una palla di fango con dentro un'ametista, avvolta in uno straccio. Ne erano molto orgogliosi. Non arrivò mai.</p>
+<h2>Il rito e la morte</h2>
+<p>Guidava il canto che risvegliava i morti. Si lasciò convincere da Milo, travestito, che il culto avesse mandato qualcuno a mettere alla prova i suoi zombi, e su sua richiesta ne fece combattere due e ordinò al terzo di uccidersi. Si mostrò soddisfatto.</p>
+<p>Scoperto l'inganno, paralizzò Milo con un incantesimo. Fu incatenato da una runa di fuoco di Dilanor e ucciso da Vael'Thar con un'accetta piantata nel petto. Alla sua morte gli zombi caddero e i cultisti si strapparono le campane, morendo. La sua campana è in mano alla compagnia.</p>
+
+</article>
+
+<article data-s="personaggi-minori" data-t="Personaggi minori" data-c="Personaggi">
+<p>Elenco delle persone incontrate che non hanno una voce propria.</p>
+<h2>Crestfall</h2>
+<div class="tw"><table class="wt"><tr><th>Nome</th><th>Chi era</th><th>Destino</th></tr>
+<tr><td>Maren</td><td>Giovane guardia</td><td>Non vista quella notte</td></tr>
+<tr><td>Mado Cotton</td><td>Locandiere halfling</td><td>Morto</td></tr>
+<tr><td>Histix Quomop</td><td>Gnomo mercante di passaggio; parlava con Kai di un tridente prezioso</td><td>Morto</td></tr>
+<tr><td>Golineth Haelond</td><td>Elfo acchiappatopi e giocatore</td><td>Morto</td></tr>
+<tr><td>Thunda Shadowhand</td><td>Nano becchino</td><td>Morto</td></tr>
+<tr><td>Evelyn Ashglade</td><td>Cuoca della locanda</td><td>Morta</td></tr></table></div>
+<h2>Il Forte</h2>
+<div class="tw"><table class="wt"><tr><th>Nome</th><th>Ruolo</th><th>Note</th></tr>
+<tr><td>Elandra</td><td>Consigliera elfa del castellano</td><td>Al processo ha sollevato il limite dei prestiti</td></tr>
+<tr><td>Dwern</td><td>Scriba nano</td><td>Annota l'ora di tutto</td></tr>
+<tr><td>Shannik</td><td>Sergente delle guardie</td><td>«Non ciondolate!» Ha arrestato Yvette</td></tr>
+<tr><td>Andrella</td><td>Capitana delle guardie</td><td>Accusa al processo</td></tr>
+<tr><td>Gala</td><td>Guardia del cancello</td><td>Cita le leggi a memoria</td></tr>
+<tr><td>Bartho</td><td>Guardia del cancello</td><td>Sbadiglia. «Siete quelli di Crestfall»</td></tr>
+<tr><td>Lenk</td><td>Gioielliere anziano</td><td>Kai gli ha aperto le casseforti. Ha accusato Kalista</td></tr>
+<tr><td>Umbrusk</td><td>Oste del Drago Brillo</td><td>Organizza il <a href="#dragone-beone">Dragone Beone</a></td></tr>
+<tr><td>Fazzir</td><td>Curato del tempio</td><td>Ha curato Vael'Thar e il fratello di Yvette</td></tr>
+<tr><td>Ruckus</td><td>Approvvigionatore halfling</td><td>Il suo «fantasma di fuoco» era un lenzuolo</td></tr>
+<tr><td>Haldryck</td><td>Locandiere</td><td>Ci dà i letti</td></tr></table></div>
+<h2>Terre selvagge</h2>
+<div class="tw"><table class="wt"><tr><th>Nome</th><th>Chi è</th><th>Note</th></tr>
+<tr><td>Grik</td><td>Goblin</td><td>Intrappolato in una ragnatela, portato via da un ragno</td></tr>
+<tr><td>Il cervo</td><td>Cervo maestoso dei Boschi</td><td>Ha guidato la compagnia alla Fonte</td></tr>
+<tr><td>I popolani</td><td>Un uomo, una donna, un ragazzo, un vecchio cieco da un occhio</td><td>Hanno parlato di canti a nord</td></tr>
+<tr><td>L'avventuriera</td><td>Viaggiatrice in cerca di storie</td><td>Ha pagato Dex per la sua</td></tr>
+<tr><td>La guida lucertoloide</td><td>Lucertoloide della palude</td><td>Ha accompagnato la compagnia all'isola dei rossi</td></tr></table></div>
+</article>
+
+<!-- LUOGHI -->
+<article data-s="terre-di-confine" data-t="Terre di Confine" data-c="Luoghi">
+<p>Le <b>Terre di Confine</b> sono la frontiera delle Western Heartlands lungo il fiume Delimbiyr, ai margini dell'High Moor. Terre di villaggi isolati, boschi e paludi, dove la legge arriva poco.</p>
+<h2>Luoghi</h2>
+<ul><li><a href="#secomber">Secomber</a>, città commerciale sul Delimbiyr</li><li><a href="#il-forte">Il Forte</a>, la rocca di confine</li><li><a href="#crestfall">Crestfall</a>, oggi distrutto</li><li><a href="#caverna-dei-doni">Caverna dei Doni</a></li><li><a href="#i-boschi">I Boschi</a>, a nord del Forte</li><li><a href="#palude">La palude</a></li><li><a href="#boschi-di-larici">I boschi di larici</a></li></ul>
+<p>Nella <a href="#lettera-della-palude">lettera della palude</a> il culto le chiama «Terre di Confine» e scrive che le zone selvagge appartengono ai Riscattati.</p>
+</article>
+
+<article data-s="crestfall" data-t="Crestfall" data-c="Luoghi|Crestfall">
+<aside class="ib"><div class="h">Crestfall</div><img class="ls" src="img/crestfall.webp" alt="Crestfall dopo l'attacco"><div class="cap">Crestfall dopo l'attacco</div><table><tr><th>Tipo</th><td>Villaggio</td></tr><tr><th>Regione</th><td><a href="#terre-di-confine">Terre di Confine</a>, High Moor</td></tr><tr><th>Abitanti</th><td>Circa 250 (prima dell'attacco)</td></tr><tr><th>Difesa</th><td>Circa 10 guardie e 4 soldati del feudatario</td></tr><tr><th>Stato</th><td>Distrutto e deserto</td></tr></table></aside>
+<p><b>Crestfall</b> era un villaggio tributario a est di <a href="#secomber">Secomber</a>, sul bordo dell'High Moor. Sorgeva al margine di un bosco, lungo un fiume con un mulino, lontano da qualsiasi strada importante. Il compilatore vi ha vissuto i suoi ultimi anni prima dell'attacco.</p>
+<h2>Com'era</h2>
+<p>Un villaggio di circa duecentocinquanta anime, case di legno e pietra con i tetti di paglia, un cimitero dietro il mulino e una sola locanda, quella di Mado Cotton. D'inverno la nebbia saliva dalla brughiera e copriva tutto fino a metà mattina. D'estate il mulino girava giorno e notte e il villaggio sapeva di farina.</p>
+<ul>
+<li>Si viveva di campi, pecore e legna. Una volta al mese passava un mercante, quasi sempre lo stesso gnomo, Histix Quomop, con un carro carico di cose che nessuno aveva chiesto.</li>
+<li>La legge la tenevano una decina di guardie del villaggio, comandate di fatto da <a href="#aldric">Aldric</a>, e da qualche mese quattro soldati del feudatario, tra cui <a href="#dex-star">Dex Star</a>, mandati per una lite tra feudatari che a Crestfall nessuno capiva.</li>
+<li>Il compilatore riparava strumenti in una stanza dietro casa: orologi, bilance, lenti, serrature, una volta perfino la ruota del mulino.</li>
+</ul>
+<h2>Abitanti noti</h2>
+<p><a href="#aldric">Aldric</a>, <a href="#dilanor">Dilanor</a>, Mado Cotton, Thunda il becchino, Golineth l'acchiappatopi, Evelyn la cuoca e altri: vedi <a href="#personaggi-minori">Personaggi minori</a>. Vi abitavano anche Kai, Milo, Chrome e Dex. Vael'Thar era di passaggio per la festa.</p>
+<h2>La fine</h2>
+<p>Fu distrutto nella notte della <a href="#festa-della-luna">Festa della Luna</a>; vedi <a href="#attacco-a-crestfall">Attacco a Crestfall</a>. Quando la compagnia vi tornò il giorno dopo, cercando Dado, trovò case sventrate, cumuli di corpi, le lanterne della festa ancora appese e spente, e nessuna provvista. Il mulino girava ancora.</p>
+<p>Nella <a href="#lettera-della-palude">lettera della palude</a> il culto scrive di Crestfall una sola parola: «chiusa».</p>
+
+</article>
+
+<article data-s="caverna-dei-doni" data-t="Caverna dei Doni" data-c="Luoghi|Doni dei Peccati">
+<aside class="ib"><div class="h">Caverna dei Doni</div><img class="ls" src="img/caverna-dei-doni.webp" alt="La sala dei sette piedistalli, oggi vuota"><div class="cap">La sala dei sette piedistalli, oggi vuota</div><table><tr><th>Posizione</th><td>Nei dintorni di <a href="#crestfall">Crestfall</a></td></tr><tr><th>Contenuto</th><td>Sette piedistalli</td></tr></table></aside>
+<p>La <b>Caverna dei Doni</b> è la grotta in cui la compagnia si rifugiò fuggendo da <a href="#crestfall">Crestfall</a>. Nessuno dei presenti sa dire perché proprio lì. Il compilatore ricorda solo che, a un certo punto della fuga, svoltare verso quella collina sembrava ovvio, come scegliere di respirare.</p>
+<h2>Descrizione</h2>
+<p>Un ingresso stretto, nascosto da rovi, che scende per una ventina di passi in un cunicolo umido. Poi una sala circolare, alta, con un'apertura nella volta da cui filtra una luce grigia anche di notte. Sulle pareti, bassorilievi di alberi stilizzati consumati dal tempo. Sul pavimento, un disegno di cerchi e linee incise nella pietra.</p>
+<p>Sette piedistalli disposti a semicerchio. All'arrivo della compagnia due erano vuoti: quello dell'<a href="#avarizia">Avarizia</a>, coperto di polvere come se fosse vuoto da sempre, e quello della <a href="#superbia">Superbia</a>, che si scoprì poi preso da <a href="#dilanor">Dilanor</a> poche ore prima. Sugli altri cinque, i <a href="#doni-dei-peccati">Doni</a>.</p>
+<p>In alcuni scomparti nascosti nella roccia c'era oro: abbastanza per ciascuno dei presenti per comprarsi un equipaggiamento decente. Nessuno se lo spiega. Il compilatore pensa che fosse un'esca.</p>
+<h2>Quella notte</h2>
+<ul>
+<li>Vael'Thar disse che sarebbero morti tutti come Aldric e si rifiutò di proseguire. Dex lo colpì con un pugno che gli tolse metà del fiato.</li>
+<li>Due topi giganti attaccarono dal buio. Milo li colpì con uno sputo velenoso e suonò il flauto per incoraggiare Dex; Kai lanciò un fiotto acido; Dex e Chrome li finirono.</li>
+<li>Ognuno si avvicinò al suo piedistallo e toccò il suo Dono. Seguì un sonno pesante e un sogno diverso per ciascuno.</li>
+</ul>
+<h2>Importanza</h2>
+<p>Secondo la <a href="#lettera-della-palude">lettera della palude</a> è il luogo dove i Doni «tornarono» alla morte dei loro vecchi portatori, e dove il culto vuole che tornino. La compagnia non vi è più tornata.</p>
+
+</article>
+
+<article data-s="il-forte" data-t="Il Forte" data-c="Luoghi|Il Forte">
+<aside class="ib"><div class="h">Il Forte</div><img class="ls" src="img/il-forte.webp" alt="Il Forte sulla strada di confine"><div class="cap">Il Forte sulla strada di confine</div><table><tr><th>Tipo</th><td>Rocca di confine</td></tr><tr><th>Posizione</th><td>Tra <a href="#secomber">Secomber</a> e <a href="#crestfall">Crestfall</a></td></tr><tr><th>Castellano</th><td><a href="#winvarle">Winvarle</a></td></tr><tr><th>Ruolo</th><td>Base della compagnia</td></tr></table></aside>
+<p><b>Il Forte</b> è la rocca sulle <a href="#terre-di-confine">Terre di Confine</a>, tra Secomber e Crestfall, più vicina a Crestfall. Accolse i superstiti dell'attacco ed è la base della compagnia. Lo comanda il castellano <a href="#winvarle">Winvarle</a>.</p>
+<h2>Descrizione</h2>
+<p>Una cinta di mura grigie su una collina, con una sola strada fangosa che sale fino alla guardiola esterna. Dentro, una piccola città che vive della guarnigione: botteghe, stalle, una banca, due locande e un tempio, tutto stretto tra le mura e la fortezza vera e propria, in cima. Dalla fucina sale fumo a qualunque ora. Di sera le guardie accendono i bracieri sul cammino di ronda e il Forte si vede da molto lontano.</p>
+<p>Al cancello si viene interrogati da Gala, che cita gli articoli delle leggi della rocca a memoria, mentre Bartho sbadiglia accanto a lei. La prima volta che la compagnia arrivò, coperta di fango e di cenere, Bartho disse soltanto: «Siete quelli di Crestfall».</p>
+<h2>Luoghi del Forte</h2>
+<div class="tw"><table class="wt"><tr><th>Luogo</th><th>Chi c'è</th><th>Note del compilatore</th></tr>
+<tr><td>Guardiola esterna</td><td>Gala, Bartho</td><td>Bartho una volta promise di pagare chi gli avesse sbrigato tre incarichi. Pagò poco.</td></tr>
+<tr><td>Stalle</td><td><a href="#fiordaliso">Fiordaliso</a> e il padre</td><td>Odore di fieno e di cuoio. Il padre vende cavalli a prezzi che variano a seconda di chi è Milo.</td></tr>
+<tr><td>Appartamenti privati</td><td>Lenk, gioielliere</td><td>Due casseforti aperte dal compilatore. Lenk compra gemme e si lamenta di tutto.</td></tr>
+<tr><td>Fucina</td><td><a href="#kalista">Kalista</a></td><td>Il martello si sente da ogni angolo della rocca.</td></tr>
+<tr><td>Approvvigionatore</td><td>Ruckus</td><td>Il caso del «fantasma di fuoco», risolto: un lenzuolo incendiato dal sole attraverso una lente.</td></tr>
+<tr><td>Bottega</td><td><a href="#oleira">Oleira</a></td><td>Armi, armature e tutto il resto. Qui fu ritrovato Dilanor.</td></tr>
+<tr><td>Banca</td><td><a href="#quink">Quink</a>, <a href="#yvette">Yvette</a></td><td>Vedi <a href="#caso-della-banca">Caso della banca</a>.</td></tr>
+<tr><td>Locanda del Viandante</td><td>Haldryck</td><td>Letti di tre qualità. Il compilatore ha preso una stanza con finestra per guardare il cielo; era nuvoloso.</td></tr>
+<tr><td>Taverna Drago Brillo</td><td>Umbrusk</td><td>Birra, dicerie, <a href="#dragone-beone">Dragone Beone</a>.</td></tr>
+<tr><td>Tempio</td><td>Fazzir</td><td>Cure a pagamento, o gratis per chi non può. Qui Vael'Thar passò la febbre.</td></tr>
+<tr><td>Corte interna</td><td>Shannik</td><td>Esercitazioni all'alba. «Non ciondolate!» si sente fino alla locanda.</td></tr>
+<tr><td>Fortezza</td><td>Winvarle, Elandra, Dwern</td><td>Udienze, cene, il processo di Yvette.</td></tr></table></div>
+<h2>Eventi</h2>
+<ul>
+<li>L'arrivo dei superstiti e l'incarico del castellano.</li>
+<li>La melma grigia nel carro di Oleira, uccisa davanti alla bottega tra gli applausi di due bambini.</li>
+<li>Il <a href="#caso-della-banca">caso della banca</a> e il torneo di <a href="#dragone-beone">Dragone Beone</a>.</li>
+<li>Una notte un <a href="#neglin">Neglin</a> ferito entrò nel tempio, dove dormiva Vael'Thar. Lui lo colpì due volte con la sua magia d'ombra e una guardia lo finì con la lancia. Da allora il tempio ha una sentinella in più.</li>
+</ul>
+<p>Nella <a href="#lettera-della-palude">lettera della palude</a> il culto ordina di osservare «la rocca sul sentiero» e di «non attaccarla ancora».<sup class="fn" data-n="Non vedo quale altra rocca possa essere."></sup> Uno dei cavalli della compagnia è rimasto nelle stalle.</p>
+
+</article>
+
+<article data-s="i-boschi" data-t="I Boschi" data-c="Luoghi">
+<aside class="ib"><div class="h">I Boschi</div><img class="ls" src="img/i-boschi.webp" alt="I Boschi a nord del Forte"><div class="cap">I Boschi a nord del Forte</div></aside>
+<p><b>I Boschi</b> si stendono a nord del <a href="#il-forte">Forte</a>, oltre la strada. Al margine sono boschi qualsiasi, di querce e abeti, con sentieri di cacciatori e radure per i picnic. Più si va a nord, più la foresta si fa cupa: gli alberi si torcono, il muschio diventa nero, gli uccelli smettono di cantare.</p>
+<h2>Luoghi</h2>
+<ul>
+<li><b>Il sentiero</b>: dove <a href="#pral">Pral</a> tese l'imboscata, e dove pochi giorni dopo <a href="#fiordaliso">Fiordaliso</a> fermò la compagnia per un picnic.</li>
+<li><b>La capanna di <a href="#xanthe">Xanthe</a></b>: muschio sul tetto, fumo dolciastro dal camino, mazzi di erbe appesi a seccare.</li>
+<li><b>Le tele</b>: un tratto di bosco dove le ragnatele uniscono gli alberi. Qui un goblin di nome Grik, intrappolato, fu portato via da un ragno.</li>
+<li><b>La <a href="#fonte-sacra">Fonte sacra</a></b>.</li>
+<li><b>Il campo dei popolani</b>: un uomo, una donna, un ragazzo e un vecchio cieco da un occhio, accampati per paura di tornare a casa. Parlarono di canti che si sentivano di notte, più a nord.</li>
+<li><b>La <a href="#radura-del-rituale">radura del rituale</a></b>.</li>
+<li><b>La tana dei <a href="#bugbear">bugbear</a></b>: ossa, pelli e un anello d'argento.</li>
+<li><b>Il passaggio dell'<a href="#orsogufo">orsogufo</a></b>.</li>
+<li><b>La parete di roccia</b> dove Kai e Milo si ripararono dalla tempesta, e il grande albero cavo dove si ripararono Dex e Chrome finché un fulmine non lo incendiò.</li>
+</ul>
+<h2>Abitanti</h2>
+<p>Oltre a Xanthe, i boschi ospitano quattro spiritelli che ripetono «per la battaglia finale» e non spiegano altro. Milo ne colpì uno di piatto, senza ferirlo. Gli altri tre lo guardarono come si guarda un bambino maleducato.</p>
+<p>I funghi che Oleira raccoglie al margine dei boschi sono buoni da mangiare. Alcuni.<sup class="fn" data-n="Lo so per esperienza diretta."></sup></p>
+
+</article>
+
+<article data-s="fonte-sacra" data-t="Fonte sacra" data-c="Luoghi|Culto del Peccato">
+<aside class="ib"><div class="h">Fonte sacra</div><img class="ls" src="img/fonte-sacra.webp" alt="La Fonte sacra e il cervo"><div class="cap">La Fonte sacra e il cervo</div></aside>
+<p>La <b>Fonte sacra</b> è una sorgente nascosta nei <a href="#i-boschi">Boschi</a>. Un piccolo salto d'acqua tra pietre bianche, una pozza così limpida da vederne ogni sasso, menhir ricoperti di edera intorno. Nell'aria c'è una quiete che nel resto del bosco manca.</p>
+<h2>Come la si trova</h2>
+<p><a href="#xanthe">Xanthe</a> disse di «seguire il cervo». La compagnia lo incontrò poco dopo: un cervo maestoso, con un palco enorme, fermo tra gli alberi come se li stesse aspettando. Chrome gli parlò. Il cervo si voltò e si incamminò; lo seguirono fino all'acqua.</p>
+<h2>Cosa accadde</h2>
+<p>Dex gettò nella pozza la <a href="#campane-del-culto">campana</a> di <a href="#pral">Pral</a>. L'acqua ribollì per un istante intorno al metallo, poi la campana si dissolse senza un suono. Dopo, la compagnia bevve. L'acqua era fredda e sapeva di pietra.</p>
+<p>È l'unico modo conosciuto per distruggere una campana del culto. Nessuno ha provato a immergervi un <a href="#doni-dei-peccati">Dono</a>.<sup class="fn" data-n="Ci ho pensato. Poi ho guardato l'anello e ho deciso che non era il momento. Annoto anche questo."></sup></p>
+
+</article>
+
+<article data-s="radura-del-rituale" data-t="Radura del rituale" data-c="Luoghi|Culto del Peccato">
+<aside class="ib"><div class="h">Radura del rituale</div><img class="ls" src="img/radura-del-rituale.webp" alt="La radura con l'idolo"><div class="cap">La radura con l'idolo</div></aside>
+<p>La <b>radura del rituale</b> è uno spiazzo nei <a href="#i-boschi">Boschi</a> settentrionali, dove la foresta è più morta. Ci si arriva seguendo i canti di cui parlavano i popolani.</p>
+<h2>Descrizione</h2>
+<p>Alberi spogli, terra fangosa, stracci rossi appesi ai rami, ossa e candele consumate. Al centro un idolo di pietra simile a un gargoyle, alto circa due metri, con le ali chiuse e la bocca aperta. A terra un cerchio tracciato con qualcosa che non era vernice. Avvicinandosi, Dado si rifiutò di proseguire e si mise a guaire; Dex e Milo, nervosi, si misero a litigare per niente.</p>
+<h2>Lo scontro</h2>
+<p>Quattro cultisti guidavano un rito con il canto «Necker, Neglin, nagger», mentre quattro zombi e un <a href="#neglin">Neglin</a> armato d'arco facevano la guardia.</p>
+<ul>
+<li>Chrome aprì marchiando un bersaglio. Kai lanciò due globi di tuono, poi si fermò ad accumulare forza, com'è nella natura del suo anello.</li>
+<li>Milo colpì la mente dei cultisti con sussurri dissonanti e bevve dalla fiaschetta.</li>
+<li>Dex incenerì uno zombi con un colpo di luce e fu il primo a cadere. Kai lo stabilizzò.</li>
+<li>Chrome uccise il Neglin con un doppio colpo di sciabole.</li>
+</ul>
+<h2>Dopo</h2>
+<p>Un cultista, tramortito, aveva perso la campana durante lo scontro. Si risvegliò lucido, con gli occhi di chi esce da un lungo sogno, consegnò alla compagnia una pagina cifrata e morì pochi istanti dopo. La compagnia tenne la sua campanella e, dai corpi, una collana di rame magica.</p>
+<p>La pagina, decifrata da <a href="#kai-van-elschout">Kai</a>, parlava dei sette peccati, della divinità del culto e dei Doni, e di una «campana con tre rintocchi». È stata consegnata a <a href="#winvarle">Winvarle</a>.</p>
+
+</article>
+
+<article data-s="palude" data-t="La palude" data-c="Luoghi">
+<aside class="ib"><div class="h">La palude</div><img class="ls" src="img/palude.webp" alt="La palude"><div class="cap">La palude</div><table><tr><th>Attraversamento</th><td>Due giorni a piedi</td></tr><tr><th>Ingresso</th><td>Carretto e cavallo legati a un albero</td></tr></table></aside>
+<p><b>La palude</b> si stende oltre i Boschi, sulla strada per i <a href="#boschi-di-larici">larici</a>. Due giorni di fango, acqua nera, canne più alte di un uomo e nebbia che non si alza mai del tutto. Carri e cavalli non vi entrano: il carretto e il cavallo della compagnia sono rimasti legati a un albero all'ingresso.</p>
+<p>Il compilatore la ricorda per l'umidità che entra nelle ossa, per gli insetti, e per l'odore: acqua marcia, muschio e, in certi tratti, sangue.</p>
+<h2>Tappe</h2>
+<ol>
+<li><b>L'ingresso</b>: la compagnia si perse quasi subito. Milo chiese consiglio a Dado. Vael'Thar disse che Dado era «solo ritardato», Milo lo prese per il colletto, Vael'Thar tentò uno schiaffo e se lo diede da solo.</li>
+<li><b>Il fosso delle felci</b>: felci dure come lame, alte fino al petto. Kai voleva aggirarlo, gli altri attraversarlo. Milo aprì la strada a colpi di stocco.</li>
+<li><b>Il torrente di sangue</b>: cinque <a href="#stigei">stigei</a> avevano dissanguato un topo di fiume gigante, e il torrente correva rosso. Saltando tra le rocce Kai scivolò, cadde nel sangue e vomitò. Poco dopo arrivarono tre gnoll attirati dall'odore, e una lancia dal nulla: <a href="#dilanor">Dilanor</a>.</li>
+<li><b>Il pantano dei lucertoloidi</b>: due guardiani e un mucchietto di tesoro che brillava nel fango, 20 monete e un'ametista. I lucertoloidi lasciavano passare, ma col giro largo. Vael'Thar provò a rubare e finì a terra; i lucertoloidi, battuti, si arresero e cedettero il tesoro.</li>
+<li><b>Il ponte del corriere</b>: un ponte di assi marce con cadaveri sopra e sotto. Uno era un corriere del culto, con il tubo per lettere vuoto. Cinque zombi si alzarono dall'acqua e due <a href="#melma-grigia">melme grigie</a> si staccarono dal legno. Milo cadde; Dilanor fu circondato; un solo globo di fuoco di Kai sciolse entrambe le melme.</li>
+<li><b>L'isolotto</b>: dove la compagnia dormì, a turni. Vael'Thar fece quattro ore di guardia in cambio di una razione. Milo non si alzò per il suo turno e Dilanor lo rimproverò all'alba. Nella notte, un fuoco lontano. Al mattino, orme di stivali leggeri tutto intorno al campo.</li>
+<li><b>Il pedaggio</b>: un passaggio stretto tra due pozze profonde, presidiato da tre <a href="#hobgoblin">hobgoblin</a> che chiedevano «qualcosa di valore» per il Creditore. Milo rispose con un'onda di tuono.</li>
+<li><b>Il regalo</b>: odore di alcol e voci allegre. Goblin che festeggiavano con un «regalo per il nostro capo», una palla di fango con dentro un'ametista. Erano contenti di vedere ospiti finché due Neglin non dissero: «Voi non siete invitati».</li>
+<li><b>La guida lucertoloide</b>: comparve nel campo dei goblin sterminati, convinta che la compagnia fosse alleata. Confermò che il fuoco veniva dall'isola dei rossi e li accompagnò fin dove osava.</li>
+<li><a href="#isola-dei-rossi"><b>L'isola dei rossi</b></a>.</li>
+<li><b>L'accampamento di <a href="#jacko">Jacko</a></b>: un riparo di teli e canne, piccolo, ordinato, con pozioni e una scatola. Nella scatola, la <a href="#lettera-della-palude">lettera</a>.</li>
+</ol>
+
+</article>
+
+<article data-s="isola-dei-rossi" data-t="Isola dei rossi" data-c="Luoghi|Culto del Peccato">
+<aside class="ib"><div class="h">Isola dei rossi</div><img class="ls" src="img/isola-dei-rossi.webp" alt="Il rito sull'isola dei rossi"><div class="cap">Il rito sull'isola dei rossi</div></aside>
+<p>L'<b>isola dei rossi</b> è un'isola della <a href="#palude">palude</a> dove i cultisti vestiti di rosso celebravano i loro riti. Il fuoco visto dalla compagnia la notte dell'isolotto veniva da lì. La guida lucertoloide accompagnò il gruppo fin quasi alla riva e poi si rifiutò di proseguire.</p>
+<h2>Descrizione</h2>
+<p>Un rialzo di terra e roccia nell'acqua nera, con un pontile di assi, i resti di una cappella con un campanile spezzato, stendardi rossi stracciati e un grande falò al centro. Intorno al fuoco, cultisti con le braccia alzate. Nell'acqua, sotto il pelo, sagome immobili.</p>
+<h2>Il piano di Milo</h2>
+<p><a href="#dilanor">Dilanor</a> voleva andare dritto dal capo, un uomo rasato, e ucciderlo da solo. Kai rispose: «Va bene, allora vai da solo». Milo lo trattenne per un braccio, già vestito da cultista: «Tadà!».</p>
+<ul>
+<li>Kai e Vael'Thar si travestirono da cultisti con la magia; Milo con il suo costume. Dilanor doveva aspettare un segnale.</li>
+<li>I tre si unirono al canto, «Nagger, Neglin, Necker», finché gli zombi non aprirono gli occhi.</li>
+<li>Milo disse all'<a href="#l-officiante">Officiante</a> di essere stato mandato a mettere alla prova gli zombi. Ne fece combattere due tra loro; poi si dichiarò insoddisfatto e chiese di vedere se erano disposti a morire per il culto. L'Officiante ordinò a uno zombi di uccidersi, e lo zombi lo fece.</li>
+<li>Intanto Kai montava il cannone senza farsi notare.</li>
+<li>Il segnale di Milo fu un boato magico. Dilanor lo scambiò per parte della cerimonia e non si mosse. Kai, alla fine, urlò: «Dilanor, vieni, ammazziamo sto coglione».</li>
+</ul>
+<h2>La battaglia</h2>
+<p>L'Officiante paralizzò Milo con un incantesimo e uno zombi e un cultista lo ridussero male. Dilanor arrivò di corsa e lo incatenò con una runa di fuoco. Kai sparava fiamme dal cannone, Vael'Thar ombre. Fu Vael'Thar a finire l'Officiante, con un'accetta piantata nel petto.</p>
+<p>Alla sua morte gli zombi caddero come burattini senza fili. I cultisti si strapparono la campana dal collo, la gettarono via e morirono. Sull'isola c'era poco altro: qualche moneta e la campana dell'Officiante, che la compagnia tenne.</p>
+<p>Più tardi Chrome e Dex, sulle tracce del gruppo, vi uccisero altri due <a href="#neglin">Neglin</a>.</p>
+
+</article>
+
+<article data-s="boschi-di-larici" data-t="Boschi di larici" data-c="Luoghi">
+<aside class="ib"><div class="h">Boschi di larici</div><img class="ls" src="img/boschi-di-larici.webp" alt="I larici e le ragnatele"><div class="cap">I larici e le ragnatele</div></aside>
+<p>I <b>boschi di larici</b> cominciano dove finisce la <a href="#palude">palude</a>: il fango diventa terra asciutta, quasi croccante, e l'aria sa di resina. Larici altissimi e dritti, con gli aghi dorati che al tramonto sembrano bruciare. Nessun uccello. Solo, ogni tanto, un crepitio come di zampe su legno.</p>
+<p>La <a href="#lettera-della-palude">lettera della palude</a> li definisce «d'interesse alto» per il culto.</p>
+<h2>L'inseguimento</h2>
+<p>La compagnia vi entrò di sera inseguendo <a href="#jacko">Jacko</a>. Dilanor e Dado correvano davanti, Kai e Milo dietro. L'halfling sapeva dove mettere i piedi; loro no. Il sentiero scendeva in una gola stretta, piena di rami secchi.</p>
+<h2>L'incendio</h2>
+<p>La gola prese fuoco all'improvviso. Fumo nero, rami che crollavano, il calore sulla faccia. Kai e Milo si arrampicarono tra i rami per uscirne; Kai scivolò una volta e si rialzò. Nel fumo si persero di vista, e si ritrovarono solo più tardi, per caso. Di Dilanor e Dado nessuna traccia.<sup class="fn" data-n="Non era un incendio naturale. Su questo non ho dubbi. Su chi l'abbia appiccato sì."></sup></p>
+<h2>Il nido dei ragni</h2>
+<p>A notte fonda Chrome e Dex raggiunsero Kai e Milo seguendone le tracce. Il giorno dopo, avvicinandosi a un tratto di bosco coperto di fili bianchi spessi come un dito, tutti li notarono tranne Dex, che ci finì dentro. Poi i <a href="#ragni-giganti">ragni giganti</a> calarono dall'alto.</p>
+<h2>Luoghi</h2>
+<ul>
+<li><b>La gola dell'incendio</b>.</li>
+<li><b>Il nido dei ragni</b>, distrutto.</li>
+<li><b>Il larice annerito</b>: un tronco morto e nero in mezzo agli alberi dorati, punto di partenza delle righe nascoste nella lettera.</li>
+</ul>
+
+</article>
+
+<article data-s="secomber" data-t="Secomber" data-c="Luoghi">
+<div class="amb blu">Questa voce è solo un abbozzo. Il compilatore non vi è mai stato.</div>
+<p><b>Secomber</b> è una piccola città commerciale sul fiume Delimbiyr, la più vicina a <a href="#crestfall">Crestfall</a> e al <a href="#il-forte">Forte</a>. Vi è nato <a href="#dex-star">Dex Star</a>.</p>
+</article>
+
+<article data-s="haugestadt" data-t="Haugestadt" data-c="Luoghi">
+<div class="amb blu">Questa voce è incompleta. Il compilatore non ricorda abbastanza, o non vuole.</div>
+<p><b>Haugestadt</b> è la città natale di <a href="#kai-van-elschout">Kai van Elschout</a>. Vi ha studiato le lenti, vi ha aperto la sua bottega di ottico e vi ha costruito il primo telescopio.</p>
+<h2>Ricordi</h2>
+<p>Di Haugestadt il compilatore ricorda molto meno di quanto vorrebbe, e più di quanto gli piacerebbe. Ricorda il porto e l'odore di pece, una bottega con il soffitto basso e una finestra sul tetto, le notti passate a guardare in su. Le facce si sono fatte vaghe. Alcuni nomi sono spariti del tutto; uno, purtroppo, no.</p>
+<p>Della causa, di come finì e di cosa venne dopo, preferisce non scrivere.<sup class="fn" data-n="Non so più dire se non ricordo o se non voglio ricordare. Dopo un po' le due cose diventano la stessa."></sup> Si sa solo, perché lui stesso lo ha raccontato, che lasciò la città senza denaro, senza lavoro e senza moglie, e che a Crestfall nessuno gli fece domande. Fu una delle ragioni per cui ci rimase.</p>
+<p>Vedi anche: <a href="#ugur-kaldin">Ugur Kaldin</a>.</p>
+
+</article>
+
+<!-- DONI -->
+<style>
+.dt td:first-child{white-space:nowrap}
+</style>
+<article data-s="doni-dei-peccati" data-t="Doni dei Peccati" data-c="Doni dei Peccati">
+<p>I <b>Doni dei Peccati</b> sono sette oggetti magici, uno per ogni peccato capitale. Il nome «Doni» viene dalla <a href="#lettera-della-palude">lettera della palude</a>.</p>
+<h2>Proprietà verificate</h2>
+<ul>
+<li>Attirano chi è destinato a portarli: la compagnia raggiunse la <a href="#caverna-dei-doni">caverna</a> senza volerlo.</li>
+<li>Il primo che tocca un Dono ne diventa il portatore. Al tocco segue un sogno, e al risveglio il portatore è più forte e ha nuove capacità.</li>
+<li>Un Dono non si abbandona: allontanato dal portatore, dopo poco torna da lui.</li>
+<li>Ogni Dono premia il proprio peccato: più lo si asseconda, più il bonus cresce.</li>
+<li>Con l'esperienza ogni Dono concede anche un potere che si usa una volta e si ricarica con il sonno.</li>
+<li>Il culto li rivuole alla Caverna. «Di chi li porta non ci importa.»</li>
+</ul>
+<p>Tornando dai <a href="#i-boschi">Boschi</a> la compagnia concluse che i Doni sono maledizioni, non benedizioni. Eppure rendono più forti, e nessuno sa ancora perché.<sup class="fn" data-n="Finché non lo so, continuo a usarlo. Ecco il problema."></sup></p>
+<h2>I sette Doni</h2>
+<div class="tw"><table class="wt dt"><tr><th>Peccato</th><th>Oggetto</th><th>Portatore</th><th>Titolo nella lettera*</th></tr>
+<tr><td><a href="#accidia">Accidia</a></td><td>Anello di ossidiana grigia</td><td><a href="#kai-van-elschout">Kai</a></td><td>La Languente</td></tr>
+<tr><td><a href="#avarizia">Avarizia</a></td><td>Sconosciuto</td><td>Il <a href="#tesoriere">Tesoriere</a>?</td><td>Il Tesoriere</td></tr>
+<tr><td><a href="#gola">Gola</a></td><td>Fiaschetta</td><td><a href="#milo-bottavera">Milo</a></td><td>Il Divoratore</td></tr>
+<tr><td><a href="#invidia">Invidia</a></td><td>Occhiali con lenti viola</td><td><a href="#chrome-hearts">Chrome</a></td><td>La Bramosa</td></tr>
+<tr><td><a href="#ira">Ira</a></td><td>Elmo scuro massiccio</td><td><a href="#dex-star">Dex</a></td><td>Il Furore</td></tr>
+<tr><td><a href="#lussuria">Lussuria</a></td><td>Guanto singolo</td><td><a href="#vael-thar">Vael'Thar</a></td><td>La Sirena</td></tr>
+<tr><td><a href="#superbia">Superbia</a></td><td>Spadone araldico con stemma</td><td><a href="#dilanor">Dilanor</a></td><td>Il Sovrano</td></tr></table></div>
+<p style="font-size:14px">* Abbinamento dedotto dal compilatore, non confermato.</p>
+</article>
+
+<article data-s="accidia" data-t="Accidia" data-c="Doni dei Peccati">
+<aside class="ib"><div class="h">Accidia</div><img class="sq" src="img/accidia.webp" alt="L'anello di ossidiana grigia"><div class="cap">L'anello di ossidiana grigia</div><table><tr><th>Oggetto</th><td>Anello di ossidiana grigia</td></tr><tr><th>Portatore</th><td><a href="#kai-van-elschout">Kai van Elschout</a></td></tr><tr><th>Titolo</th><td>La Languente (dedotto)</td></tr></table></aside>
+<p>L'<b>Accidia</b> è il <a href="#doni-dei-peccati">Dono</a> dell'ozio. Il suo portatore è Kai.</p>
+<h2>Effetti</h2>
+<ul><li>Dopo una notte di riposo, il primo scontro concede un incantesimo gratuito.</li><li>Ogni round passato completamente immobile ne accumula di più. Muoversi lo consuma subito, o lo fa perdere.</li><li>Essere feriti mentre si accumula rischia di spezzare la concentrazione.</li></ul>
+<h2>Riposo dell'Accidia</h2><p>Una volta per notte di sonno, il portatore può fermarsi un istante, anche in battaglia, e riposarsi come dopo una breve sosta.</p>
+<p>L'anello premia chi non fa nulla. Il compilatore lo trova comodo, e questo lo preoccupa.</p>
+</article>
+
+<article data-s="gola" data-t="Gola" data-c="Doni dei Peccati">
+<aside class="ib"><div class="h">Gola</div><img class="sq" src="img/gola.webp" alt="La fiaschetta"><div class="cap">La fiaschetta</div><table><tr><th>Oggetto</th><td>Fiaschetta</td></tr><tr><th>Portatore</th><td><a href="#milo-bottavera">Milo Bottavera</a></td></tr><tr><th>Titolo</th><td>Il Divoratore (dedotto)</td></tr></table></aside>
+<p>La <b>Gola</b> è il <a href="#doni-dei-peccati">Dono</a> dell'ingordigia. Il suo portatore è Milo.</p>
+<h2>Effetti</h2><ul><li>In battaglia la fiaschetta si riempie da sola a ogni round.</li><li>Ogni sorso aumenta i danni dei colpi del portatore, fino a un limite.</li><li>Se il portatore salta un round senza bere, l'effetto si azzera.</li><li>Il mattino dopo il tocco la fiaschetta era vuota.</li></ul>
+<h2>Fame di dolore</h2><p>Una volta per notte di sonno, quando il portatore viene colpito, «mangia» il colpo e ne subisce solo metà. Conta come un sorso.</p>
+</article>
+
+<article data-s="ira" data-t="Ira" data-c="Doni dei Peccati">
+<aside class="ib"><div class="h">Ira</div><img class="sq" src="img/ira.webp" alt="L'elmo scuro massiccio"><div class="cap">L'elmo scuro massiccio</div><table><tr><th>Oggetto</th><td>Elmo scuro massiccio</td></tr><tr><th>Portatore</th><td><a href="#dex-star">Dex Star</a></td></tr><tr><th>Titolo</th><td>Il Furore (dedotto)</td></tr></table></aside>
+<p>L'<b>Ira</b> è il <a href="#doni-dei-peccati">Dono</a> della collera. Il suo portatore è Dex Star.</p>
+<h2>Effetti</h2><ul><li>Il primo nemico che attacca il portatore diventa il suo nemico giurato: contro di lui il portatore colpisce meglio e più forte.</li><li>Contro tutti gli altri colpisce peggio, finché il giurato non muore o non diventa irraggiungibile.</li></ul>
+<h2>Rendere il colpo</h2><p>Una volta per notte di sonno, quando il giurato lo colpisce, il portatore risponde subito. Se va a segno colpisce con doppia furia e lo getta a terra.</p>
+</article>
+
+<article data-s="invidia" data-t="Invidia" data-c="Doni dei Peccati">
+<aside class="ib"><div class="h">Invidia</div><img class="sq" src="img/invidia.webp" alt="Gli occhiali con lenti viola"><div class="cap">Gli occhiali con lenti viola</div><table><tr><th>Oggetto</th><td>Occhiali con lenti viola</td></tr><tr><th>Portatore</th><td><a href="#chrome-hearts">Chrome Hearts</a></td></tr><tr><th>Titolo</th><td>La Bramosa (dedotto)</td></tr></table></aside>
+<p>L'<b>Invidia</b> è il <a href="#doni-dei-peccati">Dono</a> dell'invidia. Il suo portatore è Chrome Hearts.</p>
+<h2>Effetti</h2><ul><li>Se il portatore è il più ferito tra gli alleati vicini, colpisce più forte e ogni colpo lo copre di vita temporanea, che non guarisce le ferite.</li><li>Attraverso le lenti Chrome ha letto righe nascoste nella <a href="#lettera-della-palude">lettera della palude</a>.</li></ul>
+<h2>Rubare il talento</h2><p>Una volta per notte di sonno, quando un alleato riesce in un'impresa, il portatore può ritentarla con la stessa bravura dell'alleato.</p>
+<p>La lettera è indirizzata all'«Erede designato a succedere alla Bramosa». Se l'abbinamento del compilatore è giusto, qualcuno aspetta il Dono che porta Chrome.</p>
+</article>
+
+<article data-s="lussuria" data-t="Lussuria" data-c="Doni dei Peccati">
+<aside class="ib"><div class="h">Lussuria</div><img class="sq" src="img/lussuria.webp" alt="Il guanto singolo"><div class="cap">Il guanto singolo</div><table><tr><th>Oggetto</th><td>Guanto singolo</td></tr><tr><th>Portatore</th><td><a href="#vael-thar">Vael'Thar</a></td></tr><tr><th>Titolo</th><td>La Sirena (dedotto)</td></tr></table></aside>
+<p>La <b>Lussuria</b> è il <a href="#doni-dei-peccati">Dono</a> del desiderio. Il suo portatore è Vael'Thar.</p>
+<h2>Effetti</h2><ul><li>Colpire un bersaglio diverso da quello del turno precedente ferisce anche la mente e può affascinare la vittima, che per un momento non può attaccare il portatore.</li></ul>
+<h2>Il tocco</h2><p>Una volta per notte di sonno, toccando qualcuno col guanto, il portatore lo convince come se avesse vinto la prova, nei limiti del ragionevole.</p>
+</article>
+
+<article data-s="superbia" data-t="Superbia" data-c="Doni dei Peccati">
+<aside class="ib"><div class="h">Superbia</div><img class="sq" src="img/superbia.webp" alt="Lo spadone araldico"><div class="cap">Lo spadone araldico</div><table><tr><th>Oggetto</th><td>Spadone araldico con stemma</td></tr><tr><th>Portatore</th><td><a href="#dilanor">Dilanor</a></td></tr><tr><th>Titolo</th><td>Il Sovrano (dedotto)</td></tr></table></aside>
+<p>La <b>Superbia</b> è il <a href="#doni-dei-peccati">Dono</a> dell'orgoglio. Il suo portatore è Dilanor, che lo prese dalla <a href="#caverna-dei-doni">caverna</a> prima dell'arrivo della compagnia.</p>
+<h2>Effetti</h2><ul><li>Quando nessun alleato è vicino, la lama si illumina e colpisce molto più forte.</li><li>Appena un alleato si avvicina, l'effetto svanisce.</li></ul>
+<h2>Io non cado</h2><p>Una volta per notte di sonno, un colpo che lo abbatterebbe lo lascia in piedi per un soffio.</p>
+<p>Dilanor sostiene di dovere la sua forza allo spadone e di volerlo usare al massimo.</p>
+</article>
+
+<article data-s="avarizia" data-t="Avarizia" data-c="Doni dei Peccati">
+<div class="amb blu">Questa voce è solo un abbozzo.</div>
+<p>L'<b>Avarizia</b> è il settimo <a href="#doni-dei-peccati">Dono</a>. Nessuno della compagnia lo ha mai visto: il suo piedistallo nella <a href="#caverna-dei-doni">caverna</a> era vuoto e coperto di polvere.</p>
+<p>La <a href="#lettera-della-palude">lettera della palude</a> scrive che il <a href="#tesoriere">Tesoriere</a> «custodisce ancora il proprio Dono». Il compilatore ne deduce che l'Avarizia sia sua.</p>
+</article>
+
+<!-- CULTO -->
+<article data-s="culto-del-peccato" data-t="Culto del Peccato" data-c="Culto del Peccato">
+<aside class="ib"><div class="h">Culto del Peccato</div><table><tr><th>Entità</th><td>Il <a href="#creditore">Creditore</a></td></tr><tr><th>Capo</th><td>Il <a href="#tesoriere">Tesoriere</a></td></tr><tr><th>Sede</th><td><a href="#casa-dei-conti">Casa dei Conti</a></td></tr><tr><th>Simbolo</th><td>Le <a href="#campane-del-culto">campane</a></td></tr><tr><th>Età</th><td>Circa 30 anni</td></tr></table></aside>
+<p>Il <b>Culto del Peccato</b> è l'organizzazione segreta che ha distrutto <a href="#crestfall">Crestfall</a>. Nessuno al <a href="#il-forte">Forte</a> sa dire cosa sia; quanto segue è stato raccolto dalla compagnia.</p>
+<h2>Struttura</h2>
+<ul>
+<li>Venera il <a href="#creditore">Creditore</a>, che il giuramento chiama «Colui che Attende».</li>
+<li>È guidato dal <a href="#tesoriere">Tesoriere</a>, che scrive dalla <a href="#casa-dei-conti">Casa dei Conti</a> tramite un Primo Computista.</li>
+<li>Per trent'anni sette titolari, uno per peccato, hanno portato i <a href="#doni-dei-peccati">Doni</a>. Sei sono morti; il culto ha scelto degli <b>Eredi</b> per sostituirli.</li>
+<li>I cultisti portano una <a href="#campane-del-culto">campana</a>. Sotto di loro combattono banditi, goblin, hobgoblin e i <a href="#neglin">Neglin</a>, che la lettera chiama i Riscattati.</li>
+<li>Nella palude un capo rituale era detto <a href="#l-officiante">Officiante</a>.</li>
+</ul>
+<h2>Riti</h2>
+<p>Con il canto «Necker, Neglin, nagger» rianimano i morti come zombi. Alla morte di chi li guida gli zombi cadono. I cultisti dell'isola dei rossi, morto il capo, si strapparono le campane e morirono.</p>
+<h2>Obiettivi noti</h2>
+<p>Ritrovare i Doni e riportarli alla <a href="#caverna-dei-doni">Caverna</a>. La compagnia ne porta cinque. Il culto sorveglia i <a href="#boschi-di-larici">larici</a>, osserva il <a href="#il-forte">Forte</a> e considera chiusa Crestfall.</p>
+<h2>Linguaggio</h2>
+<p>Il culto parla come una banca: debiti, conti, titoli, pedaggi. «Il conto si salda sempre.»</p>
+</article>
+
+<article data-s="creditore" data-t="Creditore" data-c="Culto del Peccato">
+<div class="amb blu">Questa voce è solo un abbozzo.</div>
+<p>Il <b>Creditore</b> è l'entità venerata dal <a href="#culto-del-peccato">Culto del Peccato</a>. Il giuramento dei cultisti lo chiama «<b>Colui che Attende</b>». Secondo la <a href="#lettera-della-palude">lettera della palude</a> ascolta chi ha debiti che non può più pagare. Gli hobgoblin della palude chiedevano un pedaggio in suo nome.</p>
+<p>Cosa sia, e cosa attenda, è sconosciuto.</p>
+</article>
+
+<article data-s="tesoriere" data-t="Tesoriere" data-c="Culto del Peccato">
+<div class="amb blu">Questa voce è solo un abbozzo.</div>
+<p>Il <b>Tesoriere</b> è il capo del <a href="#culto-del-peccato">Culto del Peccato</a>. Unico dei sette titolari ancora vivo, custodisce ancora il proprio Dono, probabilmente l'<a href="#avarizia">Avarizia</a>. Scrive dalla <a href="#casa-dei-conti">Casa dei Conti</a> e sigilla con ceralacca nera, liscia, senza stemma. Il suo nome è sconosciuto.</p>
+</article>
+
+<article data-s="campane-del-culto" data-t="Campane del culto" data-c="Culto del Peccato">
+<p>Le <b>campane del culto</b> sono piccole campane portate al collo dai membri del <a href="#culto-del-peccato">Culto del Peccato</a>.</p>
+<h2>Proprietà</h2>
+<ul>
+<li>Secondo <a href="#xanthe">Xanthe</a> piegano la mente di chi le porta. Indossarle non basta: serve anche un giuramento.</li>
+<li>Kai, studiando quella di <a href="#pral">Pral</a>, vi ha sentito un'energia potente e distorta.</li>
+<li>Strappare la campana a un cultista lo uccide. Il cultista della <a href="#radura-del-rituale">radura</a> tornò lucido per pochi istanti, prima di morire.</li>
+<li>L'acqua della <a href="#fonte-sacra">Fonte sacra</a> le distrugge.</li>
+</ul>
+<h2>Campane in mano alla compagnia</h2>
+<ul><li>La campanella del cultista della radura.</li><li>La campana dell'<a href="#l-officiante">Officiante</a>.</li><li>Una campana trovata da <a href="#dilanor">Dilanor</a> addosso a uno gnoll, che non la indossava.</li></ul>
+<p>Il diario cifrato del rituale parla di una «campana con tre rintocchi», di significato sconosciuto.</p>
+</article>
+
+<article data-s="lettera-della-palude" data-t="Lettera della palude" data-c="Culto del Peccato">
+<p>La <b>lettera della palude</b> è un documento del <a href="#culto-del-peccato">Culto del Peccato</a> trovato da Kai nell'accampamento di <a href="#jacko">Jacko</a> e letto ad alta voce a tutta la compagnia.</p>
+<h2>Testo</h2>
+<div class="quote" style="font-size:15.5px">
+<p><i>Carta pregiata, calligrafia da scriba. Ceralacca nera spezzata, sigillo liscio senza stemma.</i></p>
+<p><b>CASA DEI CONTI. Ufficio del Tesoriere.</b><br>All'Erede designato a succedere alla Bramosa, presso la sua sede nelle Terre di Confine. Per mano del Primo Computista.</p>
+<p>Ricordo a chi legge che nessun posto nella nostra casa è stato dato senza una ragione, e nessuna ragione senza un prezzo.</p>
+<p>Tu arrivasti a noi con un debito che non potevi più pagare e un nome che nessuno voleva più pronunciare. Il Creditore, che il giuramento chiama Colui che Attende, ti ascoltò quando nessun altro ti ascoltava. Per trent'anni la nostra casa ha tenuto i suoi conti in ordine, e per trent'anni i Sette hanno portato il peso che ora, per volontà del Tesoriere, passa a te.</p>
+<p><b>I titoli.</b> Sette titoli furono aperti, uno per ogni peccato. Sei sono stati chiusi con la morte dei loro titolari: la Languente, il Sovrano, la Bramosa, il Furore, la Sirena e il Divoratore. Resta aperto soltanto il primo: il Tesoriere, che custodisce ancora il proprio Dono e conta le vostre monete. Sei posti sono vuoti. Il tuo è tra questi.</p>
+<p><b>I Doni.</b> Alla morte dei titolari i Doni tornarono dove dovevano tornare. Ora non vi sono più. Qualcuno li ha presi.</p>
+<p><b>Perché sei lì.</b> Il Tesoriere non tollera una partita lasciata aperta. Devi trovare queste persone, e devi trovarle in fretta. Chi porta un Dono porta ciò che non gli appartiene. Cercale, trovale e riferisci. I Doni devono tornare alla Caverna: di chi li porta non ci importa.</p>
+<p><b>Le zone.</b> I boschi di larici sono d'interesse alto: sorvegliali. La rocca sul sentiero: osservala, non attaccarla ancora. Crestfall: chiusa. I Riscattati tengono i passaggi: le zone selvagge sono loro.</p>
+<p>Questa lettera non deve restare dove la leggono altri. Bruciala dopo la lettura.</p>
+<p style="margin:0"><i>Il conto si salda sempre. Il Primo Computista, per il Tesoriere.</i></p>
+</div>
+<h2>Righe nascoste</h2>
+<p>Attraverso le lenti dell'<a href="#invidia">Invidia</a>, Chrome vi ha letto altre righe, invisibili a occhio nudo: indicazioni che partono dal larice annerito nei <a href="#boschi-di-larici">boschi di larici</a>. La compagnia le sta seguendo.</p>
+<h2>Interpretazione</h2>
+<ul><li>«Qualcuno li ha presi»: la compagnia.</li><li>«La rocca sul sentiero»: quasi certamente il <a href="#il-forte">Forte</a>.</li><li>I «Riscattati»: i <a href="#neglin">Neglin</a>, che presidiano i passaggi.</li><li>L'«Erede designato a succedere alla Bramosa» ha una sede in queste terre.</li></ul>
+<p>Il compilatore ritiene che <a href="#jacko">Jacko</a> lavorasse per il culto, forse proprio come corriere incaricato di portarla all'Erede.</p>
+</article>
+
+<article data-s="casa-dei-conti" data-t="Casa dei Conti" data-c="Culto del Peccato">
+<div class="amb blu">Questa voce è solo un abbozzo.</div>
+<p>La <b>Casa dei Conti</b> è il luogo da cui scrivono il <a href="#tesoriere">Tesoriere</a> e il suo Primo Computista, secondo l'intestazione della <a href="#lettera-della-palude">lettera della palude</a>. Dove si trovi è sconosciuto.</p>
+</article>
+
+<!-- EVENTI -->
+<article data-s="festa-della-luna" data-t="Festa della Luna" data-c="Eventi|Crestfall">
+
+<p>La <b>Festa della Luna</b> è una festività di fine autunno, diffusa in tutte le Terre di Confine, in cui si onorano i morti. Si accendono lanterne sulle soglie perché i defunti trovino la strada di casa, si lasciano piatti di pane e miele sulle tombe e, finita la parte solenne, si beve e si suona fino a tardi. A <a href="#crestfall">Crestfall</a> l'ultima si celebrò la sera stessa dell'<a href="#attacco-a-crestfall">attacco</a>.<sup class="fn" data-n="Celebravamo i morti la notte in cui sono arrivati i morti. Non riesco a smettere di pensarci."></sup></p>
+<h2>Usanze a Crestfall</h2>
+<ul>
+<li>Al tramonto ogni famiglia appendeva una lanterna sulla porta. I bambini ne contavano quante più potevano correndo per le vie: chi ne contava di più sceglieva la prima fetta della torta di mele.</li>
+<li>Il becchino Thunda Shadowhand passava il pomeriggio a ripulire le lapidi del piccolo cimitero dietro il mulino, e per una volta all'anno nessuno lo prendeva in giro.</li>
+<li>La sera tutto il villaggio finiva alla locanda di Mado Cotton, l'unica abbastanza grande, con le tavole spinte contro i muri per fare spazio ai balli.</li>
+<li>Era usanza versare il primo sorso di ogni boccale per terra, «per chi non può più berlo».</li>
+</ul>
+<h2>L'ultima sera</h2>
+<p>La locanda era piena oltre ogni ragionevolezza. Faceva caldo, c'era odore di sidro speziato, di castagne arrosto e di lana bagnata. Milo suonava in un angolo e chiedeva monete a chiunque gli passasse davanti. Vael'Thar, mai visto prima in paese, si muoveva tra i tavoli con la grazia di chi ha già deciso a chi venderà qualcosa.</p>
+<p>Al tavolo da gioco sedevano il compilatore, Milo, Vael'Thar, Dex e Chrome. Si giocava a carte, a pochi rami di rame la mano, finché le puntate non salirono. Chrome fu sorpreso con una carta di troppo nella manica; invece di scusarsi tirò fuori un coltello e lo puntò contro tutto il tavolo. <a href="#dilanor">Dilanor</a>, che aveva appena finito il turno di guardia, lo prese per il collo della giubba e lo trascinò fuori dalla porta, nella pioggia, senza dire una parola.</p>
+<p>Fu l'ultima cosa normale che accadde a Crestfall.</p>
+
+</article>
+
+<article data-s="attacco-a-crestfall" data-t="Attacco a Crestfall" data-c="Eventi|Crestfall|Culto del Peccato">
+<aside class="ib"><div class="h">Attacco a Crestfall</div><table><tr><th>Quando</th><td>Notte della <a href="#festa-della-luna">Festa della Luna</a>, 1492</td></tr><tr><th>Attaccanti</th><td>Cultisti, banditi, goblin, hobgoblin, <a href="#neglin">Neglin</a></td></tr><tr><th>Esito</th><td>Villaggio distrutto</td></tr></table></aside>
+<p>L'<b>attacco a Crestfall</b> fu la distruzione del villaggio da parte del <a href="#culto-del-peccato">Culto del Peccato</a>, nella notte della <a href="#festa-della-luna">Festa della Luna</a>. È l'evento da cui tutto è cominciato.</p>
+<h2>Le forze in campo</h2>
+<p>Crestfall contava circa dieci guardie del villaggio, tra cui <a href="#aldric">Aldric</a> e la giovane Maren, e quattro soldati mandati dal feudatario, tra cui <a href="#dex-star">Dex Star</a>. Quattordici uomini armati per duecentocinquanta anime, in un villaggio che non aveva mai avuto bisogno di più.</p>
+<p>Gli attaccanti erano molti di più: cultisti umani, banditi, goblin, qualche hobgoblin e goblin dalla pelle scurissima, quasi invisibili nell'ombra, che si sarebbero poi rivelati essere <a href="#neglin">Neglin</a>.</p>
+<h2>Svolgimento</h2>
+<p>L'attacco arrivò a notte fonda, quando la festa si stava spegnendo e metà del villaggio dormiva già. Le prime case a bruciare furono quelle sul lato del bosco. Le lanterne della festa, ancora accese sulle porte, illuminavano la strada agli aggressori.<sup class="fn" data-n="Ci ho pensato molte volte. Le avevamo accese per i nostri morti."></sup></p>
+<ul>
+<li>I superstiti si trovarono quasi per caso: chi usciva dalla locanda, chi correva verso le stalle, chi cercava la propria casa.</li>
+<li>Tre o quattro goblin tagliarono la strada al gruppo. Aldric si mise in mezzo e tenne la posizione per un tempo che sembrò lunghissimo, finché non cadde.</li>
+<li>Un uomo, intrappolato sotto una trave caduta, chiese aiuto. Nessuno si fermò. Il compilatore ricorda ancora la sua voce.</li>
+<li>Chrome tentò di fermare i goblin che colpivano i bambini, senza riuscire a salvarne nessuno.</li>
+<li>Nella confusione Dado, il cane di Milo, scomparve.</li>
+</ul>
+<p>In fuga, i superstiti finirono nella <a href="#caverna-dei-doni">Caverna dei Doni</a>, senza saper dire perché proprio lì.</p>
+<h2>Conseguenze</h2>
+<p>Il giorno dopo Crestfall era vuota. Nessun superstite, nessuna provvista, nessun animale. Le case che non erano bruciate erano state svuotate. Del destino della maggior parte degli abitanti non si sa nulla. Nella <a href="#lettera-della-palude">lettera della palude</a> il culto archivia l'intera vicenda in una parola: «chiusa».</p>
+
+</article>
+
+<article data-s="caso-della-banca" data-t="Caso della banca" data-c="Eventi|Il Forte">
+<aside class="ib"><div class="h">Caso della banca</div><table><tr><th>Luogo</th><td><a href="#il-forte">Il Forte</a></td></tr><tr><th>Colpevole</th><td><a href="#yvette">Yvette</a></td></tr><tr><th>Verdetto</th><td>Rinviato</td></tr></table></aside>
+<p>Il <b>caso della banca</b> fu l'indagine condotta dalla compagnia, al ritorno dai <a href="#i-boschi">Boschi</a>, su chi entrasse di notte nella banca del <a href="#il-forte">Forte</a>. Si chiuse in una sola notte, ma ha lasciato strascichi che durano ancora.</p>
+<h2>L'incarico</h2>
+<p>La compagnia era andata in banca per riscuotere la taglia di <a href="#pral">Pral</a>, su indicazione del castellano. <a href="#yvette">Yvette</a>, di guardia, non si alzò nemmeno dallo sgabello. Fu <a href="#quink">Quink</a> a chiamarli in disparte, dietro il bancone, abbassando la voce come se le pareti potessero sentire.</p>
+<p>Raccontò che circa due settimane prima aveva visto qualcuno entrare in banca di notte. Di turno c'era Yvette, «che fa la guardia malissimo, ma è una brava ragazza, lo so». Quella notte, oltre a Yvette, erano nei paraggi tre persone: la fabbra <a href="#kalista">Kalista</a>, il gioielliere Lenk e l'oste Umbrusk. Tutti e tre le avevano chiesto un prestito pochi giorni prima. Dei registri non disse nulla.</p>
+<p>Discutendone alla locanda, la compagnia si convinse che i quattro fossero d'accordo in un unico piano per svuotare il caveau.<sup class="fn" data-n="Avevamo torto, e con grande convinzione. Ne prendo nota per umiltà."></sup></p>
+<h2>Il pomeriggio delle indagini</h2>
+<div class="tw"><table class="wt"><tr><th>Chi</th><th>Da chi</th><th>Cosa scoprì</th></tr>
+<tr><td>Milo</td><td>Fiordaliso</td><td>Nulla sul caso, ma risolse l'enigma della capra, del cane e dei cavoli e ricevette un abbraccio e un invito per la sera.</td></tr>
+<tr><td>Chrome</td><td>Umbrusk</td><td>Che Kalista «non faceva più armi per il Forte» ma forse altro. E che quella sera ci sarebbe stato il torneo di Dragone Beone.</td></tr>
+<tr><td>Kai</td><td>Lenk</td><td>Gli aprì due casseforti incastrate da anni. Lenk, grato a modo suo, accusò Kalista: l'aveva vista uscire a mezzanotte.</td></tr>
+<tr><td>Dex</td><td>Kalista</td><td>L'aiutò alla fucina e la mise sotto pressione. Lei ammise di aver venduto chiave grezza e lima a una figura incappucciata, per una moneta d'oro intera.</td></tr></table></div>
+<p>Dex giudicò Kalista corrotta e le disse che avrebbe riferito al castellano. Lei rispose che vende solo a chi porta lo stemma del Forte, e che l'incappucciato lo portava.</p>
+<h2>La notte</h2>
+<p>Il piano fu semplice. Dex si nascose negli uffici della banca, sotto gli scaffali dei registri. Chrome salì sul tetto del palazzo accanto. Kai sorvegliò la fucina. Milo andò al torneo di <a href="#dragone-beone">Dragone Beone</a>, ufficialmente per osservare gli avventori, in pratica per vincere.</p>
+<ul>
+<li>Verso le undici e mezza una guardia entrò dalla fabbra e cadde nella trappola che Kai aveva preparato davanti alla porta, pensata per chi usciva e non per chi entrava. La smontarono imprecando. Kai, nascosto, li sentì parlare di punte di lancia e inventario.</li>
+<li>Più tardi Kai provò ad aprire la fucina con gli attrezzi. Una guardia lo sorprese; lui si finse ubriaco con una bottiglia costruita apposta. Ricevette un calcio nel sedere e l'ordine di andare a dormire.</li>
+<li>Dal tetto Chrome vedeva Yvette fare il giro di ronda, sempre più lentamente.</li>
+<li>A notte fonda Yvette entrò, si guardò intorno, aprì il registro e strappò una pagina. Dex le afferrò le caviglie da sotto lo scaffale.</li>
+</ul>
+<h2>La confessione</h2>
+<p>Yvette non provò a negare. Raccontò del fratello Tobin, del braccio perso per mano di Pral, del prezzo chiesto da Fazzir per farlo ricrescere, del prestito da cinquanta monete a una moneta al giorno di interesse, e di come il debito fosse cresciuto più in fretta della sua paga.</p>
+<p>Dex le disse che quella non era la via giusta, che per quello che aveva fatto avrebbe meritato di morire, ma che le avrebbe fatto la grazia di consegnarla alle guardie. Lei lo supplicò. Lui la legò e la portò fuori.</p>
+<p>Arrivò il sergente Shannik, poi Quink in vestaglia, poi Kalista trascinata dal letto. Quink, scoprendo chi era il ladro, restò in silenzio per un lungo momento. Dex le fece una ramanzina sugli interessi; lei rispose con un discorso da banchiera che finiva con «i soldi sono soldi, e un debito si salda». Shannik mandò tutti a dormire.</p>
+<h2>Il processo</h2>
+<p>Il compilatore non era presente: era già nella palude. Quanto segue viene da Dex e Chrome, convocati come testimoni.</p>
+<ul>
+<li>L'udienza si tenne a mezzogiorno nella Sala delle Udienze della fortezza, con mezzo Forte sulle panche. Presiedeva Winvarle, con Elandra alla destra; lo scriba Dwern annotava l'ora di ogni intervento.</li>
+<li>Quink parlò per prima: cinquanta monete prestate, una al giorno di interesse, settantuno dovute dopo ventuno giorni, una pagina strappata. La capitana Andrella disse che una guardia che ruba è peggio di un ladro. Shannik confermò l'arresto e aggiunse sottovoce che Yvette era una brava ragazza.</li>
+<li>Fazzir spiegò che un braccio non ricresce con una preghiera: servono polvere di gemme e reagenti per cinquanta monete, e lui non ne aveva tenuta una. Tobin mostrò il braccio nuovo, pallido, con la mano che tremava.</li>
+<li>Elandra fece notare che il limite dei prestiti nella rocca è di dieci monete. Quink rispose che il debito era garantito dalla paga e dalla branda. Winvarle sembrò scoprire in quel momento come funzionava la banca della sua rocca.</li>
+<li>Kalista ammise la vendita. Yvette disse soltanto: «Ho fatto quello che dovevo fare».</li>
+<li>Dex testimoniò per ultimo, dopo un lungo silenzio: quella notte avrebbe potuto ucciderla e le aveva fatto la grazia di consegnarla; il resto toccava alla legge. Chrome disse di averla vista entrare, niente altro.</li>
+</ul>
+<p>Winvarle rinviò il verdetto di quattro giorni, in attesa delle testimonianze di Kai e Milo, e scrisse loro una lettera. Chrome si offrì di andare a cercarli.</p>
+<h2>Esiti</h2>
+<div class="tw"><table class="wt"><tr><th>Persona</th><th>Esito</th></tr>
+<tr><td>Yvette</td><td>In cella. La pena di legge in discussione: marchio a fuoco, cinque anni di servizio al banco, debito raddoppiato a 142 monete.</td></tr>
+<tr><td>Kalista</td><td>Multa di una moneta d'oro e divieto di vendere chiavi grezze senza registro. Resta alla fucina.</td></tr>
+<tr><td>Quink</td><td>Convocata dal castellano sul limite dei prestiti. Perde parte degli interessi, non il banco.</td></tr>
+<tr><td>L'incappucciato</td><td>Sconosciuto.</td></tr></table></div>
+<p>La compagnia ha deciso di finire prima la caccia al culto e poi tornare a testimoniare.<sup class="fn" data-n="I quattro giorni, a quest'ora, potrebbero essere già passati. Non so che dire a me stesso su questo."></sup></p>
+
+</article>
+
+<article data-s="dragone-beone" data-t="Dragone Beone" data-c="Eventi|Il Forte">
+
+<p>Il <b>Dragone Beone</b> è una gara di bevute che si tiene alla taverna Drago Brillo del <a href="#il-forte">Forte</a>, organizzata dall'oste Umbrusk. Il nome viene dal drago di legno dipinto appeso sopra il bancone, a cui manca un occhio da prima che chiunque al Forte ricordi.</p>
+<h2>Regole</h2>
+<ul>
+<li>Ogni giro il boccale è più grande e la birra più scura. Dal quarto giro Umbrusk aggiunge «qualcosa di suo», che non dichiara.</li>
+<li>Chi vomita, cade o rifiuta il boccale è fuori. Chi resta ultimo prende il piatto delle iscrizioni.</li>
+<li>Il pubblico scommette su ogni giro. Le scommesse le tiene Umbrusk, che non ha mai perso.</li>
+</ul>
+<h2>Il torneo vinto da Milo</h2>
+<p>La sera del <a href="#caso-della-banca">caso della banca</a> si iscrissero, oltre a Milo, un nano dorato grosso e rumoroso che giurava che i nani non conoscono rivali al boccale, un elfo snello e silenzioso e uno gnomo delle profondità che non cambiò espressione per tutta la sera.</p>
+<div class="tw"><table class="wt"><tr><th>Giro</th><th>Esito</th></tr>
+<tr><td>1</td><td>Tutti bevono senza fatica. Solo l'elfo storce il naso.</td></tr>
+<tr><td>2</td><td>Tutti reggono. L'elfo comincia a sudare.</td></tr>
+<tr><td>3</td><td>L'elfo cede e vomita. Il nano lo saluta con un rutto.</td></tr>
+<tr><td>4</td><td>Il nano si vanta della resistenza della sua gente, beve, e vomita sul proprio orgoglio.</td></tr>
+<tr><td>5</td><td>Milo impallidisce e per un istante sembra finita. Lo gnomo, impassibile.</td></tr>
+<tr><td>6</td><td>Milo beve a forza di volontà. Lo gnomo assaggia un sorso, ci pensa, e vomita in modo spettacolare. Vince Milo.</td></tr></table></div>
+<p>Milo festeggiò ballando sui tavoli e raccontando a chiunque di essere imbattibile. Il resto della serata, secondo quasi tutti i testimoni, è meglio non metterlo per iscritto.<sup class="fn" data-n="Riguarda le stalle, il padre di Fiordaliso e le guardie. Chi vuole sapere chieda a Milo. Non lo racconterà allo stesso modo due volte."></sup></p>
+
+</article>
+
+<!-- CREATURE -->
+<article data-s="neglin" data-t="Neglin" data-c="Creature|Culto del Peccato">
+<aside class="ib"><div class="h">Neglin</div><img class="bs" src="img/b-neglin.webp" alt="Neglin con arco corto"><div class="cap">Neglin con arco corto, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Sconosciuto (simile al goblin)</td></tr><tr><th>Taglia</th><td>Piccola</td></tr><tr><th>Habitat</th><td>Ovunque si muova il culto</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Nessun bestiario consultato dal compilatore descrive i Neglin. Il nome non compare nei trattati: lo si conosce dalla famiglia di <a href="#dex-star">Dex Star</a>, che li combatteva e li credeva sterminati, e dal canto dei cultisti, «Necker, Neglin, nagger».</p>
+<p>Somigliano ai goblin, ma la pelle è quasi nera, tanto da sparire nell'ombra. Sono più forti, più aggressivi e più disciplinati dei goblin comuni, che li temono. Nella <a href="#lettera-della-palude">lettera della palude</a> il culto li chiama «i Riscattati» e scrive che tengono i passaggi delle zone selvagge.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Crestfall</b>, la notte dell'attacco.</li><li><b>Radura del rituale</b>: uno armato d'arco, ucciso da Chrome.</li><li><b>Tempio del Forte</b>: uno, ferito, entrato di notte. Al colpo di lancia il suo cuore si è fatto cenere e poi polvere.</li><li><b>Palude</b>: due alla festa dei goblin. Uno disintegrato da Vael'Thar, l'altro «annegato nella merda» dal raggio di Milo.</li><li><b>Isola dei rossi</b>: due, uccisi da Chrome e Dex.</li></ul><h2>Osservazioni</h2><p>Il cuore che diventa polvere mi tormenta. Le creature vive non muoiono così.</p>
+</article>
+
+<article data-s="ragni-giganti" data-t="Ragni giganti" data-c="Creature">
+<aside class="ib"><div class="h">Ragni giganti</div><img class="bs" src="img/b-ragni-giganti.webp" alt="Ragno gigante nella tela"><div class="cap">Ragno gigante nella tela, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Bestia</td></tr><tr><th>Taglia</th><td>Grande</td></tr><tr><th>Habitat</th><td>Foreste, grotte, rovine</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Ragni grandi come un cavallo, che tessono tele enormi tra gli alberi o nelle grotte. I bestiari li dicono capaci di camminare su qualsiasi superficie, anche a testa in giù, e di sentire ogni vibrazione che attraversa la tela.</p>
+<p>Il loro morso inietta un veleno potente. Lanciano fili di ragnatela per immobilizzare la preda prima di avvicinarsi. Le loro tele, spesse come corde, si notano solo se si sa cosa cercare.</p></div><h2>Incontri della compagnia</h2><ul><li><b>I Boschi</b>: un tratto di bosco legato da tele. Un ragno si portò via il goblin Grik. Dex fu morso; Kai lanciò un globo di fuoco; Chrome uccise l'ultimo con una freccia nella testa, dopo un salto all'indietro.</li><li><b>I larici</b>: un nido. Dex finì nella tela, Milo e Chrome si colpirono a vicenda insieme ai ragni, Dex abbatté un ragno, ne atterrò un altro e poi cadde. Circa sei round. Nessun ragno è sopravvissuto.</li></ul><h2>Osservazioni</h2><p>Fiordaliso diceva che i larici brulicano di ragni. Aveva ragione.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="bestiario" data-t="Bestiario" data-c="Creature">
+<p>Il <b>bestiario</b> della compagnia raccoglie le creature affrontate o incontrate dalla notte della Festa della Luna. Per ognuna il compilatore riporta quanto dicono i bestiari degli studiosi, ciò che la compagnia ha visto con i propri occhi, e un disegno tratto dal taccuino del compilatore.<sup class="fn" data-n="Li disegno la sera stessa, finché il ricordo è fresco. Domani potrei non ricordare più come erano fatti."></sup></p>
+<div class="bgrid"><a href="#goblin"><img class="bimg" src="img/b-goblin.webp" alt=""><b>Goblin</b><small>Folletto (goblinoide)</small></a><a href="#neglin"><img class="bimg" src="img/b-neglin.webp" alt=""><b>Neglin</b><small>Sconosciuto (simile al goblin)</small></a><a href="#hobgoblin"><img class="bimg" src="img/b-hobgoblin.webp" alt=""><b>Hobgoblin</b><small>Folletto (goblinoide)</small></a><a href="#bugbear"><img class="bimg" src="img/b-bugbear.webp" alt=""><b>Bugbear</b><small>Folletto (goblinoide)</small></a><a href="#gnoll"><img class="bimg" src="img/b-gnoll.webp" alt=""><b>Gnoll</b><small>Immondo</small></a><a href="#zombi"><img class="bimg" src="img/b-zombi.webp" alt=""><b>Zombi</b><small>Non morto</small></a><a href="#melma-grigia"><img class="bimg" src="img/b-melma-grigia.webp" alt=""><b>Melma grigia</b><small>Melma</small></a><a href="#ragni-giganti"><img class="bimg" src="img/b-ragni-giganti.webp" alt=""><b>Ragni giganti</b><small>Bestia</small></a><a href="#stigei"><img class="bimg" src="img/b-stigei.webp" alt=""><b>Stigei</b><small>Mostruosità</small></a><a href="#lucertoloidi"><img class="bimg" src="img/b-lucertoloidi.webp" alt=""><b>Lucertoloidi</b><small>Umanoide</small></a><a href="#orsogufo"><img class="bimg" src="img/b-orsogufo.webp" alt=""><b>Orsogufo</b><small>Mostruosità</small></a><a href="#spiritelli"><img class="bimg" src="img/b-spiritelli.webp" alt=""><b>Spiritelli</b><small>Folletto</small></a><a href="#topi-giganti"><img class="bimg" src="img/b-topi-giganti.webp" alt=""><b>Topi giganti</b><small>Bestia</small></a></div>
+<h2>Lezioni apprese</h2>
+<ul><li>Contro le <a href="#melma-grigia">melme</a> serve il fuoco, non l'acido.</li><li>Gli <a href="#zombi">zombi</a> del culto cadono quando muore chi li comanda.</li><li>I <a href="#bugbear">bugbear</a> arrivano più lontano di quanto sembri.</li><li>I <a href="#goblin">goblin</a> scappano se cade il capo. I <a href="#neglin">Neglin</a> no.</li><li>Prima di entrare in un bosco silenzioso, guardare in alto: <a href="#ragni-giganti">ragni</a>.</li><li>Non tutte le bestie vanno combattute: l'<a href="#orsogufo">orsogufo</a> voleva solo proteggere i piccoli.</li></ul>
+</article>
+
+<article data-s="hobgoblin" data-t="Hobgoblin" data-c="Creature">
+<aside class="ib"><div class="h">Hobgoblin</div><img class="bs" src="img/b-hobgoblin.webp" alt="Hobgoblin con lancia e scudo"><div class="cap">Hobgoblin con lancia e scudo, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Folletto (goblinoide)</td></tr><tr><th>Taglia</th><td>Media</td></tr><tr><th>Habitat</th><td>Colline, foreste, praterie, fortezze</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Parenti dei goblin e, come loro, di origine fatata secondo i trattati moderni. Ma dove il goblin è caos, l'hobgoblin è ordine: vivono in società militari rigide, con gradi, stendardi e disciplina, e considerano la guerra il più nobile dei mestieri.</p>
+<p>In battaglia combattono in formazione e si coprono a vicenda; un hobgoblin che ha un compagno accanto colpisce con più efficacia. Rispettano la forza e il comando, e disprezzano chi fugge.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Crestfall</b>: alcuni presero parte all'attacco.</li><li><b>Il pedaggio della palude</b>: tre, due in mischia e un arciere, che chiedevano «qualcosa di valore» per il Creditore. Uno fu tagliato a metà da Dilanor, uno si gettò in una pozza dopo i sussurri di Milo, l'arciere fu cancellato da Vael'Thar. Prima ruppero il telescopio di Kai.</li></ul><h2>Osservazioni</h2><p>Riscuotevano un pedaggio come gabellieri. Il culto paga anche loro.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="bugbear" data-t="Bugbear" data-c="Creature">
+<aside class="ib"><div class="h">Bugbear</div><img class="bs" src="img/b-bugbear.webp" alt="Bugbear con mazza ferrata"><div class="cap">Bugbear con mazza ferrata, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Folletto (goblinoide)</td></tr><tr><th>Taglia</th><td>Media</td></tr><tr><th>Habitat</th><td>Foreste, colline, grotte</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>I più grossi e i più silenziosi tra i goblinoidi. I bestiari li descrivono come creature pelose dalle braccia lunghissime, capaci di colpire da una distanza che il loro corpo non lascerebbe sospettare, e sorprendentemente furtive per la loro mole.</p>
+<p>Amano l'agguato: afferrano la preda e la trascinano via nel buio. Si mettono al servizio di chi offre cibo, tesori o la possibilità di una caccia difficile. Nelle storie dei bambini sono l'uomo nero sotto il letto, e non per caso.</p></div><h2>Incontri della compagnia</h2><ul><li><b>I Boschi</b>: due bugbear non credettero alla trattativa di Chrome, che in lingua goblin disse di avere una sola razione. Ognuno afferrò un compagno e lo trascinò via. Chrome fu quasi ucciso. Uno fuggì e Dex lo abbatté alle spalle; l'altro, colpito alla schiena da Chrome, fu finito da una palla di ghiaccio di Kai. Nella tana: ossa, pelli e un anello d'argento.</li></ul><h2>Osservazioni</h2><p>Le braccia arrivano molto più lontano di quanto sembri. Lo scrivo grande perché qualcuno lo ricordi.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="orsogufo" data-t="Orsogufo" data-c="Creature">
+<aside class="ib"><div class="h">Orsogufo</div><img class="bs" src="img/b-orsogufo.webp" alt="Orsogufo"><div class="cap">Orsogufo, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Mostruosità</td></tr><tr><th>Taglia</th><td>Grande</td></tr><tr><th>Habitat</th><td>Foreste</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Una creatura con il corpo di un orso e la testa di un gufo, dal becco robusto e dagli artigli enormi. Sull'origine i sapienti discutono da secoli: esperimento di un mago, creatura fatata, o qualcos'altro.</p>
+<p>È aggressivo, territoriale e quasi impossibile da spaventare. Caccia di notte e attacca qualunque cosa entri nel suo territorio, soprattutto se ha i piccoli.</p></div><h2>Incontri della compagnia</h2><ul><li><b>I Boschi</b>: un orsogufo sbarrò la strada. Chrome gli parlò. La bestia accettò di lasciarli passare, ma non di là: dovevano trovare un'altra via. Lo fecero. Si scoprì poi che difendeva i suoi piccoli. Nessuno scontro.</li></ul><h2>Osservazioni</h2><p>L'unica creatura di questo bestiario con cui abbiamo trattato con successo. Chrome dice che è stato facile. Non gli credo.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="melma-grigia" data-t="Melma grigia" data-c="Creature">
+<aside class="ib"><div class="h">Melma grigia</div><img class="bs" src="img/b-melma-grigia.webp" alt="Melma grigia che dissolve una spada"><div class="cap">Melma grigia che dissolve una spada, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Melma</td></tr><tr><th>Taglia</th><td>Media</td></tr><tr><th>Habitat</th><td>Grotte, rovine, luoghi umidi</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Una massa informe e semiliquida, dello stesso colore della pietra bagnata, che resta immobile finché qualcosa non le passa accanto. I bestiari la descrivono come pietra resa viva dalla magia del caos.</p>
+<p>Il suo tocco corrode il metallo e la carne: armi e armature che la colpiscono possono rovinarsi. Non ha occhi né mente, ma percepisce le vibrazioni intorno a sé. Esistono varianti in cui la melma ha sviluppato poteri psichici.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Il Forte</b>: una melma nascosta nel carro di Oleira. L'acido di Kai non le fece nulla; la finì Dex.</li><li><b>Il ponte del corriere</b>: due melme staccate dal legno del ponte. Atterrarono Milo. Un solo globo di fuoco di Kai le sciolse entrambe.</li></ul><h2>Osservazioni</h2><p>Acido inutile, fuoco ottimo. Annotato due volte, per sicurezza.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="stigei" data-t="Stigei" data-c="Creature">
+<aside class="ib"><div class="h">Stigei</div><img class="bs" src="img/b-stigei.webp" alt="Stigeo"><div class="cap">Stigeo, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Mostruosità</td></tr><tr><th>Taglia</th><td>Minuscola</td></tr><tr><th>Habitat</th><td>Paludi, grotte, foreste umide</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Creature volanti a metà tra un pipistrello e una zanzara gigante. Si attaccano alla vittima con le zampe e affondano un lungo pungiglione per succhiarne il sangue.</p>
+<p>Da sole sono poco più di un fastidio; in stormo possono prosciugare un animale grande, o un uomo. Quando sono sazie si staccano e volano via, gonfie di sangue.</p></div><h2>Incontri della compagnia</h2><ul><li><b>La palude</b>: uno stormo di cinque, che aveva appena prosciugato un topo di fiume gigante tingendo di rosso un torrente. Kai e Milo furono punti una volta ciascuno. Milo infilzò l'ultimo con lo stocco e lo mostrò a Vael'Thar come uno spiedino.</li></ul><h2>Osservazioni</h2><p>Il sangue che hanno lasciato ha attirato gli gnoll. In palude un problema ne chiama un altro.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<!-- ALTRO -->
+<article data-s="goblin" data-t="Goblin" data-c="Creature">
+<aside class="ib"><div class="h">Goblin</div><img class="bs" src="img/b-goblin.webp" alt="Goblin con pugnale"><div class="cap">Goblin con pugnale, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Folletto (goblinoide)</td></tr><tr><th>Taglia</th><td>Piccola</td></tr><tr><th>Habitat</th><td>Foreste, colline, praterie, Sottosuolo</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>I bestiari concordano su un punto che sorprende chi li conosce solo come predoni: i goblin non sono nati in questo mondo. Gli studiosi li fanno discendere dalla Selva Fatata, da cui sarebbero giunti in tempi remotissimi, e li classificano tra i folletti insieme ai loro cugini più grossi, hobgoblin e bugbear.</p>
+<p>Sono piccoli, rapidi e furbi. Combattono in branco, preferiscono l'imboscata allo scontro aperto e si sganciano con un'agilità che li rende difficili da colpire. Vivono di razzie, in tane nascoste nelle colline o nelle grotte, e servono volentieri chiunque sia più forte di loro e li paghi. Senza un capo che li tenga insieme, si disperdono al primo segno di sconfitta.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Crestfall</b>: tre o quattro goblin tagliarono la strada alla compagnia la notte dell'attacco. Aldric morì per fermarli.</li><li><b>I Boschi</b>: un goblin di nome Grik, intrappolato in una ragnatela, fu portato via da un ragno.</li><li><b>La palude</b>: un gruppo che festeggiava con un regalo per il capo dei cultisti. Uno colpì Milo con una cerbottana. Gli ultimi due fuggirono in preda al panico.</li></ul><h2>Osservazioni</h2><p>Quelli della palude erano allegri finché non sono arrivati i Neglin. Ho visto goblin avere paura di altri goblin.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="gnoll" data-t="Gnoll" data-c="Creature">
+<aside class="ib"><div class="h">Gnoll</div><img class="bs" src="img/b-gnoll.webp" alt="Gnoll con flagello"><div class="cap">Gnoll con flagello, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Immondo</td></tr><tr><th>Taglia</th><td>Media</td></tr><tr><th>Habitat</th><td>Deserti, foreste, praterie, colline</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Secondo i trattati gli gnoll non sono un popolo ma una maledizione. I primi erano iene, trasformate da una magia demoniaca legata a Yeenoghu, il signore demoniaco del massacro; per questo i bestiari più recenti li classificano tra gli immondi, non tra gli animali né tra le genti.</p>
+<p>Sono mossi da una fame che non si sazia mai. Attaccano insediamenti e carovane, divorano le vittime e devastano ciò che non possono portare via. Vanno in branco, ridono come le iene da cui discendono e sentono l'odore del sangue da lontano.</p></div><h2>Incontri della compagnia</h2><ul><li><b>La palude</b>: tre gnoll attirati dal torrente di sangue degli stigei. Uno fu disintegrato da Vael'Thar; Dilanor, comparso dal nulla, ne trafisse uno con la lancia e ne abbatté un altro con lo spadone; Vael'Thar e Milo finirono il resto. Dilanor raccontò di aver trovato, addosso a uno gnoll della palude, una campana del culto che non indossava: sembrava rubata.</li></ul><h2>Osservazioni</h2><p>Uno gnoll con una campana rubata. Chi la portava prima, e che fine ha fatto?</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="zombi" data-t="Zombi" data-c="Creature">
+<aside class="ib"><div class="h">Zombi</div><img class="bs" src="img/b-zombi.webp" alt="Zombi"><div class="cap">Zombi, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Non morto</td></tr><tr><th>Taglia</th><td>Media</td></tr><tr><th>Habitat</th><td>Ovunque ci sia un negromante</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Cadaveri rianimati dalla negromanzia. I bestiari li descrivono come gusci senza mente: non pensano, non provano paura né dolore, obbediscono soltanto a chi li ha richiamati, e continuano a eseguire l'ultimo ordine finché il corpo regge.</p>
+<p>Sono lenti ma ostinati. Una ferita che ucciderebbe un vivo spesso non basta a fermarli: a volte si rialzano.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Radura del rituale</b>: quattro, a guardia del rito. Dex ne incenerì uno con un solo colpo di luce.</li><li><b>Il ponte del corriere</b>: cinque, alzatisi dall'acqua. Circondarono Dilanor.</li><li><b>Isola dei rossi</b>: risvegliati dal canto. Su ordine dell'Officiante due combatterono tra loro e uno si uccise. Alla morte dell'Officiante caddero tutti.</li></ul><h2>Osservazioni</h2><p>Gli zombi del culto non hanno solo un padrone: cadono quando il padrone muore. Quindi la cosa da colpire è sempre chi canta.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="lucertoloidi" data-t="Lucertoloidi" data-c="Creature">
+<aside class="ib"><div class="h">Lucertoloidi</div><img class="bs" src="img/b-lucertoloidi.webp" alt="Lucertoloide con lancia"><div class="cap">Lucertoloide con lancia, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Umanoide</td></tr><tr><th>Taglia</th><td>Media</td></tr><tr><th>Habitat</th><td>Paludi, coste, foreste pluviali</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Genti rettili delle paludi, dalla pelle a squame e dalle code robuste. I bestiari li descrivono come estremamente pratici: dividono il mondo in prede e predatori, in ciò che è utile e ciò che non lo è, e non sprecano emozioni.</p>
+<p>Nuotano e trattengono il fiato a lungo, usano armi di osso e pietra, e conoscono i loro territori palmo a palmo. Non sono malvagi: sono territoriali.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Il pantano</b>: due guardiani di un piccolo tesoro, che lasciavano passare con il giro largo. Vael'Thar provò a rubare e fu messo a terra. Battuti, si arresero: «Prendete tutto, ma lasciateci vivi». Milo prese 20 monete e un'ametista.</li><li><b>La guida</b>: un altro lucertoloide accompagnò la compagnia fin quasi all'isola dei rossi, convinto che fosse alleata.</li></ul><h2>Osservazioni</h2><p>Hanno onorato la resa meglio di molti uomini che conosco.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="spiritelli" data-t="Spiritelli" data-c="Creature">
+<aside class="ib"><div class="h">Spiritelli</div><img class="bs" src="img/b-spiritelli.webp" alt="Spiritello con arco"><div class="cap">Spiritello con arco, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Folletto</td></tr><tr><th>Taglia</th><td>Minuscola</td></tr><tr><th>Habitat</th><td>Foreste</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Minuscoli folletti alati, alti meno di una spanna, con ali di libellula. Sono i guardiani dei boschi e ne difendono i confini con piccoli archi.</p>
+<p>I bestiari dicono che le loro frecce possono far cadere in un sonno profondo, e che sanno leggere nel cuore di chi incontrano se è buono o malvagio. Diffidano degli estranei e non amano chi disturba la foresta.</p></div><h2>Incontri della compagnia</h2><ul><li><b>I Boschi</b>: quattro spiritelli che chiudevano ogni frase con «per la battaglia finale». Scontro facilissimo. Milo, stufo, ne colpì uno a metà discorso con una stoccata di piatto, senza ucciderlo.</li></ul><h2>Osservazioni</h2><p>Quale battaglia finale? Non l'hanno detto. Me lo chiedo ancora.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="topi-giganti" data-t="Topi giganti" data-c="Creature">
+<aside class="ib"><div class="h">Topi giganti</div><img class="bs" src="img/b-topi-giganti.webp" alt="Topo gigante"><div class="cap">Topo gigante, dal taccuino di K. v. E.</div><table><tr><th>Tipo</th><td>Bestia</td></tr><tr><th>Taglia</th><td>Piccola</td></tr><tr><th>Habitat</th><td>Grotte, fogne, rovine, paludi</td></tr></table></aside><p>Voce del <a href="#bestiario">bestiario</a> della compagnia.</p><h2>Dai bestiari</h2><div class="lib"><p>Ratti grandi come cani, che vivono in branchi nelle grotte, nelle fogne e nelle rovine. I bestiari li considerano un pericolo modesto per un uomo armato, ma serio per chi è solo, ferito o al buio.</p>
+<p>Sono voraci, attaccano in gruppo e si fanno coraggio a vicenda.</p></div><h2>Incontri della compagnia</h2><ul><li><b>Caverna dei Doni</b>: due topi giganti. Il primo scontro della compagnia. Milo li colpì con uno sputo velenoso e suonò il flauto per Dex; Kai lanciò un fiotto acido; Dex e Chrome li finirono.</li><li><b>La palude</b>: un topo di fiume gigante, già morto, dissanguato dagli stigei.</li></ul><h2>Osservazioni</h2><p>Il nostro primo nemico. Sembra passato un secolo.</p><p style="font-size:13px;color:var(--soft)">Fonte della sezione «Dai bestiari»: Manuale dei Mostri (2024), riassunto dal compilatore.</p>
+</article>
+
+<article data-s="oggetti-della-compagnia" data-t="Bagagli e tesoro" data-c="Compagnia">
+<div class="tw"><table class="wt"><tr><th>Oggetto</th><th>Chi lo ha</th><th>Note</th></tr>
+<tr><td>Collana di rame magica</td><td>Kai</td><td>Una volta al giorno un colpo di Kai vale come un 10</td></tr>
+<tr><td>Telescopio-cannone</td><td>Kai</td><td>Ricostruito dopo il pedaggio</td></tr>
+<tr><td>Liuto «All In»</td><td>Milo</td><td>Dipinto come una roulette</td></tr>
+<tr><td>Ametista e 20 mo</td><td>Milo</td><td>Dal pantano dei lucertoloidi</td></tr>
+<tr><td>Ametista</td><td>Non annotato</td><td>Dalla palla di fango dei goblin</td></tr>
+<tr><td>Accetta</td><td>Vael'Thar</td><td>Ha ucciso l'Officiante</td></tr>
+<tr><td>Campane del culto</td><td>Gruppo e Dilanor</td><td>Vedi <a href="#campane-del-culto">Campane del culto</a></td></tr>
+<tr><td>Lettera della palude</td><td>Gruppo</td><td>Con righe nascoste</td></tr>
+<tr><td>Pozioni</td><td>Gruppo</td><td>Dal Forte e dall'accampamento di Jacko</td></tr>
+<tr><td>Cavallo e carretto</td><td>Ingresso della palude</td><td>Legati a un albero</td></tr>
+<tr><td>Secondo cavallo</td><td>Il Forte</td><td>Usato da Dex e Chrome</td></tr></table></div>
+<p>La taglia di <a href="#pral">Pral</a>, 100 monete d'oro, è stata divisa; Dilanor ha rifiutato la sua parte.</p>
+</article>
+
+<article data-s="domande-aperte" data-t="Domande aperte" data-c="">
+<p>Domande a cui il compilatore non sa ancora rispondere.</p>
+<ul>
+<li>Cosa vogliono davvero i <a href="#doni-dei-peccati">Doni</a>? Cosa succede a chi continua a usarli?</li>
+<li>Chi è il <a href="#creditore">Creditore</a>, e cosa attende?</li>
+<li>Dov'è la <a href="#casa-dei-conti">Casa dei Conti</a>? Chi è il <a href="#tesoriere">Tesoriere</a>?</li>
+<li>Chi è l'Erede della Bramosa, e dove ha la sua sede?</li>
+<li>Dove portano le righe nascoste della <a href="#lettera-della-palude">lettera</a>?</li>
+<li>Dove sono <a href="#dilanor">Dilanor</a> e <a href="#dado">Dado</a>? Dove è andato <a href="#vael-thar">Vael'Thar</a>?</li>
+<li>Che ruolo ha <a href="#jacko">Jacko</a> nel culto? E cosa riferirà di noi?</li>
+<li>Chi era l'incappucciato con lo stemma del Forte?</li>
+<li>Che fine farà <a href="#yvette">Yvette</a>?</li>
+<li>Che cos'è la «campana con tre rintocchi»? Che battaglia finale aspettano gli spiritelli?</li>
+<li>Che cos'è la forma sul sole? Chi è l'uomo con la lettera?</li>
+</ul>
+</article>
+
+<article data-s="cronaca" data-t="Cronaca del viaggio" data-c="Eventi">
+<p>La <b>cronaca del viaggio</b> racconta, in ordine, ciò che è accaduto alla compagnia dalla notte in cui <a href="#crestfall">Crestfall</a> è stata distrutta fino a oggi. È scritta perché chiunque, anche chi non c'era, possa capire come un gruppo di sconosciuti sia finito a dare la caccia a un culto attraverso boschi e paludi.</p>
+<h2>In breve</h2>
+<p>Una notte d'autunno un culto segreto distrugge il villaggio di Crestfall. Pochi superstiti fuggono e, senza sapere perché, si rifugiano in una caverna dove trovano sette oggetti, uno per ogni peccato capitale. Chi li tocca ne resta legato e diventa più forte. Accolti in una rocca di confine, i superstiti accettano di scoprire chi li ha attaccati. Seguendo le tracce del culto attraverso i boschi e la palude, scoprono che il culto rivuole quegli oggetti, che li sta cercando e che li considera ladri. Ora inseguono una spia nei boschi di larici, guidati da indicazioni nascoste in una lettera del culto.</p>
+<h2>I. La notte della Festa della Luna</h2>
+<p>Crestfall è un piccolo villaggio sul bordo dell'High Moor. La sera della <a href="#festa-della-luna">Festa della Luna</a>, in cui si onorano i morti, la locanda è piena. Al tavolo da gioco siedono, per caso, cinque persone che si conoscono appena: <a href="#kai-van-elschout">Kai</a>, un vecchio ottico; <a href="#milo-bottavera">Milo</a>, un musicista tiefling; <a href="#dex-star">Dex</a>, un giovane soldato; <a href="#chrome-hearts">Chrome</a>, il guardiacaccia; <a href="#vael-thar">Vael'Thar</a>, un drow di passaggio. Chrome viene sorpreso a barare e la guardia <a href="#dilanor">Dilanor</a> lo butta fuori.</p>
+<p>Nella notte il villaggio viene attaccato da cultisti, banditi e goblin, tra cui goblin dalla pelle scurissima che nessuno ha mai visto. Crestfall brucia. La guardia <a href="#aldric">Aldric</a> muore per aprire la strada ai cinque, che fuggono senza poter salvare nessuno. Il cane di Milo, Dado, si perde nel caos.</p>
+<p>Durante la fuga i cinque finiscono in una <a href="#caverna-dei-doni">caverna</a>, attirati da qualcosa che nessuno sa spiegare. Dentro ci sono sette piedistalli: due vuoti, cinque con un oggetto ciascuno. Ognuno si avvicina al suo e lo tocca. Cadono in un sonno pieno di sogni e al risveglio si sentono cambiati, più forti, con capacità che prima non avevano. Gli oggetti non si lasciano più staccare: sono i <a href="#doni-dei-peccati">Doni</a>.</p>
+<h2>II. Il Forte e l'incarico</h2>
+<p>Il mattino dopo tornano a Crestfall a cercare Dado: il villaggio è deserto, i corpi ammucchiati. Si dirigono allora verso <a href="#il-forte">il Forte</a>, la rocca di confine più vicina. Lì il castellano <a href="#winvarle">Winvarle</a> li accoglie come superstiti. Dex gli racconta dei goblin scuri: sono <a href="#neglin">Neglin</a>, creature che la sua famiglia combatteva e credeva estinte. Il castellano affida alla compagnia un incarico: scoprire chi ha distrutto Crestfall.</p>
+<p>Al Forte ritrovano anche Dilanor, sopravvissuto grazie a Dado, che gli ha fatto da guida fuori dal villaggio in fiamme. Porta uno spadone che gli altri non gli avevano mai visto: era il sesto Dono, quello mancante dalla caverna. Quella notte Vael'Thar si ammala di una febbre misteriosa e resta al tempio.</p>
+<p>Le zone dove cercare sono tre: i Boschi, la palude e i boschi di larici. La compagnia sceglie i Boschi. Appena fuori dalle mura cade in un'imboscata del bandito <a href="#pral">Pral</a>, che porta al collo una piccola <a href="#campane-del-culto">campana</a>. È il primo indizio: il culto non usa solo i suoi fedeli, ma anche banditi.</p>
+<h2>III. I Boschi e il rituale</h2>
+<p>Dilanor sceglie di proseguire da solo verso la palude. Gli altri entrano nei <a href="#i-boschi">Boschi</a>, dove l'eremita <a href="#xanthe">Xanthe</a> spiega che la campana di Pral piega la mente di chi la indossa e che si può distruggere solo in una fonte sacra. Li avverte anche che nelle paludi si nasconde una spia. Guidati da un cervo, trovano la <a href="#fonte-sacra">Fonte sacra</a> e vi distruggono la campana.</p>
+<p>Alcuni popolani accampati raccontano di canti che si sentono di notte, più a nord. Seguendoli, la compagnia trova la <a href="#radura-del-rituale">radura del rituale</a>: cultisti che risvegliano i morti attorno a un idolo di pietra. La compagnia li sconfigge. Uno dei cultisti, rimasto senza campana, torna lucido per pochi istanti, consegna una pagina cifrata e muore.</p>
+<p>Decifrata da <a href="#kai-van-elschout">Kai</a>, la pagina parla dei sette peccati capitali, di un'entità venerata dal culto e dei Doni. La compagnia capisce che gli oggetti presi nella caverna appartengono al culto e che sono maledizioni travestite da benedizioni. Eppure li rendono più forti, e nessuno sa ancora perché.</p>
+<h2>IV. Ritorno al Forte</h2>
+<p>Sulla via del ritorno la compagnia sopravvive a due <a href="#bugbear">bugbear</a>, evita un <a href="#orsogufo">orsogufo</a> e una tempesta di fulmini. Al Forte consegna la pagina al castellano e riscuote la taglia su Pral.</p>
+<p>La banchiera <a href="#quink">Quink</a> chiede loro di scoprire chi entra in banca di notte. Dopo un pomeriggio di indagini e una notte di appostamenti, Dex sorprende la guardia <a href="#yvette">Yvette</a>: aveva un debito che non riusciva a pagare, contratto per curare il fratello mutilato da Pral. Dex la consegna alle guardie. Vedi <a href="#caso-della-banca">Caso della banca</a>.</p>
+<p>Il mattino dopo, ricomprate armature e provviste, la compagnia parte per la palude, dove si trovano Dilanor e la spia di cui parlava Xanthe.</p>
+<h2>V. La palude e la lettera</h2>
+<p>Prima della partenza, un Neglin entra di notte nel tempio dove riposa Vael'Thar, ormai guarito: viene ucciso, ma è il segno che il culto si muove anche dentro le mura. Dex e Chrome vengono trattenuti al Forte come testimoni nel processo a Yvette. Partono Kai, Milo e Vael'Thar.</p>
+<p>La <a href="#palude">palude</a> è piena di segni del culto. Dopo stigei e gnoll ritrovano Dilanor, che accetta di unirsi a loro. Su un ponte trovano il cadavere di un corriere del culto con il tubo per lettere vuoto. Tre <a href="#hobgoblin">hobgoblin</a> pretendono un pedaggio «per il Creditore». Un gruppo di goblin sta portando un regalo al capo dei cultisti della zona. Nella notte vedono un fuoco lontano; al mattino trovano orme leggere intorno al loro campo.</p>
+<p>Il fuoco viene dall'<a href="#isola-dei-rossi">isola dei rossi</a>, dove i cultisti celebrano un rito. La compagnia vi si infiltra travestita, inganna il loro capo, l'<a href="#l-officiante">Officiante</a>, e lo uccide. I cultisti, morto il capo, si strappano le campane e muoiono.</p>
+<p>Poco oltre, in un piccolo accampamento nascosto, Kai trova una <a href="#lettera-della-palude">lettera del culto</a> e la legge ad alta voce. È la scoperta più importante del viaggio:</p>
+<ul>
+<li>il culto è guidato da un <a href="#tesoriere">Tesoriere</a>, che scrive dalla <a href="#casa-dei-conti">Casa dei Conti</a> e venera il <a href="#creditore">Creditore</a>;</li>
+<li>per trent'anni i Doni sono stati portati da sette capi; sei sono morti e il culto ha scelto degli Eredi per sostituirli;</li>
+<li>i Doni dovevano tornare alla caverna, ma «qualcuno li ha presi»: il culto cerca chi li porta, cioè la compagnia;</li>
+<li>i boschi di larici sono «d'interesse alto» e il Forte va sorvegliato.</li>
+</ul>
+<p>In quel momento un halfling incappucciato, che li spiava dai canneti, scappa. È <a href="#jacko">Jacko</a>, la spia: la compagnia è convinta che lavori per il culto. Dilanor: «Inseguiamolo».</p>
+<h2>VI. I boschi di larici</h2>
+<p>Vael'Thar si rifiuta di inseguire la spia e se ne va per la sua strada, verso est. Gli altri seguono Jacko di sera nei <a href="#boschi-di-larici">boschi di larici</a>, dentro una gola stretta che all'improvviso prende fuoco. Nel fumo il gruppo si separa: Kai e Milo si ritrovano, Dilanor e Dado scompaiono.</p>
+<p>A notte fonda Chrome e Dex, partiti dal Forte sulle loro tracce, li raggiungono. Portano notizie: il processo a Yvette è sospeso in attesa delle testimonianze di Kai e Milo. La compagnia decide di finire prima la caccia al culto.</p>
+<p>Guardando la lettera attraverso le sue lenti, Chrome scopre righe scritte con un inchiostro invisibile: indicazioni che partono da un larice annerito. Seguendole, la compagnia distrugge un nido di <a href="#ragni-giganti">ragni giganti</a> e prosegue.</p>
+<h2>Dove siamo adesso</h2>
+<ul>
+<li><b>Il gruppo</b>: Kai, Milo, Chrome e Dex, nei boschi di larici, sulla pista delle indicazioni nascoste.</li>
+<li><b>Dispersi</b>: Dilanor e Dado nell'incendio; Vael'Thar andato verso est.</li>
+<li><b>Il culto</b>: sa che qualcuno ha preso i Doni e li cerca. La spia è in fuga.</li>
+<li><b>Al Forte</b>: Yvette attende il verdetto.</li>
+</ul>
+</article>
+
+<article data-s="ugur-kaldin" data-t="Ugur Kaldin" data-c="Personaggi">
+<div class="amb">Il compilatore ha scelto di non completare questa voce.</div>
+<p><b>Ugur Kaldin</b> è un uomo di <a href="#haugestadt">Haugestadt</a>, di una famiglia ricca e influente. Ha legato il proprio nome al telescopio.</p>
+<p>Il compilatore lo conosceva. Non scriverà altro.<sup class="fn" data-n="Ho provato tre volte a scrivere questa voce. Le prime due le ho strappate. Ci sono cose che si dimenticano per malattia e cose che si dimenticano perché si è deciso di farlo. Lasciatemi almeno la seconda."></sup></p>
+</article>
+<article data-s="underdark" data-t="Underdark" data-c="Luoghi" data-stub="1"></article>
+
+<script>
+{
+const arts={};document.querySelectorAll('article').forEach(a=>arts[a.dataset.s]=a);
+const real=Object.keys(arts).filter(k=>!arts[k].dataset.stub);
+const body=document.getElementById('body'),ttl=document.getElementById('ttl'),cats=document.getElementById('cats'),notes=document.getElementById('notes'),from=document.getElementById('from'),tab=document.getElementById('tab');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const allCats=[...new Set(real.flatMap(k=>(arts[k].dataset.c||'').split('|').filter(Boolean)))].sort();
+function catList(k){return (arts[k].dataset.c||'').split('|').filter(Boolean)}
+function markLinks(root){root.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1);const ok=real.includes(h)||h.startsWith('categoria-')||['tutte-le-voci','voce-casuale'].includes(h);a.classList.toggle('new',!ok);if(!ok)a.title=a.textContent+' (la pagina non esiste)'})}
+function render(k){
+  notes.innerHTML='';cats.style.display='';from.style.display='';tab.textContent='Voce';
+  if(k==='voce-casuale'){const p=real.filter(x=>x!=='pagina-principale');location.replace('#'+p[Math.floor(Math.random()*p.length)]);return}
+  let title,html,cs=[];
+  if(k.startsWith('categoria-')){
+    const c=allCats.find(c=>'categoria-'+slug(c)===k);
+    title='Categoria: '+(c||k.slice(10));tab.textContent='Categoria';
+    const list=real.filter(x=>catList(x).includes(c)).sort((a,b)=>arts[a].dataset.t.localeCompare(arts[b].dataset.t));
+    html='<p>Pagine nella categoria «'+esc(c||'')+'»: '+list.length+'.</p><ul style="columns:2 14em">'+list.map(x=>'<li><a href="#'+x+'">'+esc(arts[x].dataset.t)+'</a></li>').join('')+'</ul>';
+  }else if(k==='tutte-le-voci'){
+    title='Tutte le voci';tab.textContent='Speciale';
+    const list=real.slice().sort((a,b)=>arts[a].dataset.t.localeCompare(arts[b].dataset.t));
+    html='<p>'+list.length+' voci in Crestfallpedia.</p><ul style="columns:3 12em">'+list.map(x=>'<li><a href="#'+x+'">'+esc(arts[x].dataset.t)+'</a></li>').join('')+'</ul><h2>Categorie</h2><ul>'+allCats.map(c=>'<li><a href="#categoria-'+slug(c)+'">'+esc(c)+'</a></li>').join('')+'</ul>';
+  }else if(arts[k]&&!arts[k].dataset.stub){
+    title=arts[k].dataset.t;html=arts[k].innerHTML;cs=catList(k);
+  }else{
+    const t=arts[k]?arts[k].dataset.t:k.replace(/-/g,' ');
+    title=t.charAt(0).toUpperCase()+t.slice(1);tab.textContent='Voce';
+    html='<div class="amb">Crestfallpedia non ha ancora una voce con questo nome. Il compilatore non sa abbastanza per scriverla.</div><p>Puoi <a href="#tutte-le-voci">sfogliare tutte le voci</a> o tornare alla <a href="#pagina-principale">pagina principale</a>.</p>';
+    cs=[];
+  }
+  ttl.textContent=title;body.innerHTML=html;
+  if(k==='pagina-principale'){ttl.textContent='Pagina principale';from.style.display='none';const n=body.querySelector('#nvoci');if(n)n.textContent=real.length}
+  const hs=[...body.querySelectorAll('h2')];
+  if(hs.length>=3&&k!=='pagina-principale'){
+    hs.forEach((h,i)=>h.id='s'+(i+1));
+    const toc=document.createElement('div');toc.id='toc';
+    toc.innerHTML='<b>Indice</b><ol>'+hs.map((h,i)=>'<li><a href="#'+k+'" data-to="s'+(i+1)+'">'+esc(h.textContent)+'</a></li>').join('')+'</ol>';
+    hs[0].before(toc);
+  }
+  const fns=[...body.querySelectorAll('sup.fn')];
+  fns.forEach((s,i)=>{s.innerHTML='<a href="#'+k+'" data-to="n'+(i+1)+'" id="r'+(i+1)+'">['+(i+1)+']</a>'});
+  if(fns.length)notes.innerHTML='<h2 style="font-size:1.5em;border-bottom:1px solid var(--line);margin:26px 0 10px">Note</h2><ol>'+fns.map((s,i)=>'<li id="n'+(i+1)+'"><a href="#'+k+'" data-to="r'+(i+1)+'">↑</a> '+esc(s.dataset.n)+' <i>(nota del compilatore)</i></li>').join('')+'</ol>';
+  cats.innerHTML=cs.length?'<b>Categorie</b>:'+cs.map(c=>'<a href="#categoria-'+slug(c)+'">'+esc(c)+'</a>').join(' | '):'';
+  if(!cs.length)cats.style.display='none';
+  markLinks(document.querySelector('main'));
+  document.title=(k==='pagina-principale'?'':title+' – ')+'Crestfallpedia';
+  window.scrollTo(0,0);
+}
+function route(){const h=location.hash.slice(1)||'pagina-principale';render(h);side.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(a){e.preventDefault();const t=document.getElementById(a.dataset.to);if(t)t.scrollIntoView({block:'start'});}});
+const side=document.getElementById('side'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+/* ricerca */
+const q=document.getElementById('q'),sug=document.getElementById('sug');
+const idx=real.map(k=>{const w=document.createTreeWalker(arts[k],NodeFilter.SHOW_TEXT);let n,p=[];while(n=w.nextNode())p.push(n.nodeValue);return{k,t:arts[k].dataset.t,x:p.join(' ').replace(/\s+/g,' ')}});
+let hi=-1,cur=[];
+function find(t){t=t.toLowerCase();const a=idx.filter(o=>o.t.toLowerCase().includes(t)),b=idx.filter(o=>!a.includes(o)&&o.x.toLowerCase().includes(t));return a.concat(b).slice(0,10)}
+function snip(o,t){const i=o.x.toLowerCase().indexOf(t.toLowerCase());if(i<0)return'';const s=Math.max(0,i-40);return'…'+o.x.slice(s,i+t.length+60)+'…'}
+q.addEventListener('input',()=>{const t=q.value.trim();if(t.length<2){sug.style.display='none';return}cur=find(t);hi=-1;sug.innerHTML=cur.length?cur.map((o,i)=>'<a href="#'+o.k+'" data-i="'+i+'">'+esc(o.t)+'<small>'+esc(snip(o,t))+'</small></a>').join(''):'<a href="#'+slug(t)+'">Nessun risultato<small>Crestfallpedia non contiene «'+esc(t)+'»</small></a>';sug.style.display='block'});
+q.addEventListener('keydown',e=>{const as=[...sug.querySelectorAll('a')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('hi',i===hi))}else if(e.key==='Enter'&&as.length){e.preventDefault();location.hash=as[Math.max(hi,0)].getAttribute('href').slice(1);q.value='';sug.style.display='none';q.blur()}else if(e.key==='Escape'){sug.style.display='none'}});
+sug.addEventListener('click',()=>{q.value='';sug.style.display='none'});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))sug.style.display='none'});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
