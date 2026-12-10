@@ -283,12 +283,14 @@ article{display:none}
 .swi{color:#D1A93C}.swi .bl{transform-origin:20px 30px;transform-box:view-box}
 .swi.sw .bl{animation:swg 1.3s cubic-bezier(.5,0,.3,1)}
 @keyframes swg{0%{transform:rotate(-55deg)}30%{transform:rotate(-70deg)}55%{transform:rotate(80deg)}100%{transform:rotate(0)}}
-.flyv{position:absolute;left:0;bottom:-5px;width:80px;height:12px;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,#8A5CC4 0 14px,transparent 14px),linear-gradient(90deg,transparent 12px,#B48CF0 12px 60px,rgba(180,140,240,.0));filter:drop-shadow(0 0 6px rgba(160,100,240,.95))}
+.flyv{position:absolute;left:0;top:calc(50% - 11px);z-index:2;width:80px;height:12px;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,#8A5CC4 0 14px,transparent 14px),linear-gradient(90deg,transparent 12px,#B48CF0 12px 60px,rgba(180,140,240,.0));filter:drop-shadow(0 0 6px rgba(160,100,240,.95))}
 .flyv::before{content:"";position:absolute;left:-10px;top:0;border:6px solid transparent;border-right:12px solid #8A5CC4;border-left:0}
 .flyv::after{content:"";position:absolute;left:14px;right:0;top:5px;height:2px;background:linear-gradient(90deg,#B48CF0,rgba(180,140,240,0))}
 .slashy{position:absolute;left:-10%;width:120%;height:3px;background:linear-gradient(90deg,transparent,#FFE7A0 30%,#D1A93C 60%,transparent);box-shadow:0 0 14px #FFD36A;transform-origin:right center;animation:slashy 1.3s ease-out forwards}
 
 .flyv.hit::after{animation:twang2 .6s ease-out}
+#body h2.pierce{animation:pierce .9s ease-out}
+@keyframes pierce{0%{text-shadow:none}25%{text-shadow:0 0 10px rgba(160,100,240,.9),0 0 2px #8A5CC4;color:#6E43A8}100%{text-shadow:none}}
 @keyframes twang2{0%{transform:rotate(-6deg)}30%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}100%{transform:none}}
 @keyframes slashy{0%{transform:rotate(-14deg) scaleX(0);opacity:1}45%{transform:rotate(-14deg) scaleX(1);opacity:1}100%{transform:rotate(-14deg) scaleX(1);opacity:0}}
 .bow{display:none}
@@ -2404,8 +2406,9 @@ function pageFrame(y,vh,pr){const pf=mv.pf,W=innerWidth,vel=y-lastY;lastY=y;cons
 }
 
 function fireArrow(pf,i){const ic=pf.ch.ic[i],x=pf.ch.h2s[i];ic.classList.add('spent');
-  const a=document.createElement('span');a.className='flyv';a.setAttribute('aria-hidden','true');x.appendChild(a);const W=x.clientWidth,from=W-58,to=0;
-  a.animate([{transform:'translateX('+from+'px)'},{transform:'translateX('+to+'px)'}],{duration:1300,easing:'cubic-bezier(.3,.1,.25,1)',fill:'forwards'}).onfinish=()=>a.classList.add('hit')}
+  const a=document.createElement('span');a.className='flyv';a.setAttribute('aria-hidden','true');x.appendChild(a);const W=x.clientWidth,from=W-58;
+  a.animate([{transform:'translateX('+from+'px)',opacity:1},{transform:'translateX(-40px)',opacity:1,offset:.82},{transform:'translateX(-170px)',opacity:0}],{duration:1600,easing:'cubic-bezier(.35,.15,.45,1)',fill:'forwards'}).onfinish=()=>a.remove();
+  setTimeout(()=>{x.classList.remove('pierce');void x.offsetWidth;x.classList.add('pierce')},520)}
 function strike(pf,i){const x=pf.ch.h2s[i],ic=pf.ch.ic[i],cr=ic.getBoundingClientRect(),hr=x.getBoundingClientRect(),fo=fxt.getBoundingClientRect().top,W=innerWidth;
   const tx=cr.left+cr.width/2,ty=hr.bottom-fo,sx=tx+rnd(-60,60);let d='M'+sx.toFixed(0)+' 0',cx=sx,cy=0;const n=9;for(let k=1;k<=n;k++){cy=ty*k/n;cx=sx+(tx-sx)*k/n+(k<n?rnd(-22,22):0);d+=' L'+cx.toFixed(0)+' '+cy.toFixed(0)}
   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bolt');sv.setAttribute('viewBox','0 0 '+W+' '+fxt.clientHeight);sv.innerHTML='<path d="'+d+'" pathLength="1"/><path class="b2" d="'+d+'" pathLength="1"/>';fxt.appendChild(sv);
