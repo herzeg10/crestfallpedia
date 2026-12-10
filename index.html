@@ -332,6 +332,8 @@ article{display:none}
 main{position:relative;z-index:1}
 #sinfx,#sintop{position:fixed;left:0;right:0;top:var(--hdr);bottom:0;pointer-events:none;overflow:hidden}
 #sinfx{z-index:0}#sintop{z-index:26}
+.giallo{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFE04A 0 55%,rgba(255,214,40,.6) 70%,rgba(255,214,40,0) 72%);box-shadow:0 0 18px rgba(255,210,40,.55);opacity:0;transform:scale(.6);animation:giallo 1.2s ease-in-out forwards}
+@keyframes giallo{0%{opacity:0;transform:scale(.6)}20%{opacity:.85;transform:scale(1)}70%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
 .pg{position:absolute;width:190px;height:190px;color:var(--brass);opacity:.28}
 .sky{position:absolute;left:0;top:0;width:100%;height:160%}
 .sky .st{fill:light-dark(#8C7A4A,#E8DCB0);opacity:.55;animation:tw 4s ease-in-out infinite alternate}
@@ -2298,7 +2300,7 @@ const SWORD='<svg viewBox="0 0 40 170"><defs><linearGradient id="bl" x1="0" x2="
 const fxl=document.createElement('div');fxl.id='sinfx';fxl.setAttribute('aria-hidden','true');document.body.appendChild(fxl);
 const fxt=document.createElement('div');fxt.id='sintop';fxt.setAttribute('aria-hidden','true');document.body.appendChild(fxt);
 let lens=null;
-function clearPageFx(){fxl.innerHTML='';fxt.innerHTML='';document.body.style.backgroundColor='';if(lens){lens.remove();lens=null}mainEl.className=mainEl.className.replace(/\bs-\w+/g,'').trim()}
+function clearPageFx(){if(mv&&mv.pf&&mv.pf.yt)clearTimeout(mv.pf.yt);fxl.innerHTML='';fxt.innerHTML='';document.body.style.backgroundColor='';if(lens){lens.remove();lens=null}mainEl.className=mainEl.className.replace(/\bs-\w+/g,'').trim()}
 function track(side,list){const t=document.createElement('div');t.className='track '+side;t.setAttribute('aria-hidden','true');t.innerHTML=list;body.appendChild(t);return [...t.children]}
 function setupPageFx(type,col){
   const pf={type,col,sp:[],trk:[],ink:[],lies:[],eyes:[]};mainEl.classList.add('s-'+type);
@@ -2310,7 +2312,8 @@ function setupPageFx(type,col){
     pf.kw=[];const seen=new Set(),re=new RegExp('('+KAIKW.join('|')+')');const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.phero,h2,.ib,#toc,.quote')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];let nd;while(nd=w.nextNode())nodes.push(nd);
     for(const t of nodes){const m=t.nodeValue.match(re);if(!m||seen.has(m[0]))continue;seen.add(m[0]);const r=t.splitText(m.index);r.splitText(m[0].length);const sp=document.createElement('span');sp.className='kw';r.replaceWith(sp);sp.append(r);pf.kw.push(sp)}
     lens=document.createElement('div');lens.className='lensk';lens.setAttribute('aria-hidden','true');lens.innerHTML='<div class="lw"></div>';document.body.appendChild(lens);pf.lin=lens.firstChild;pf.kwOn=null}
-  if(type==='suits'){let s='';const G='♪♫♩♬';for(let i=0;i<16;i++){const x=i%2?rnd(1,9):rnd(88,97);s+='<span class="sp note" data-x="'+x+'" data-b="'+rnd(0,1)+'" data-v="'+rnd(.25,.6)+'" style="font-size:'+rnd(18,30)+'px">'+G[i%4]+'</span>'}fxl.innerHTML=s;pf.sp=[...fxl.children];
+  if(type==='suits'){const yel=()=>{if(mv.pf!==pf)return;const c=document.createElement('div');c.className='giallo';const sz=rnd(34,56);c.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+rnd(6,90).toFixed(1)+'%;top:'+rnd(10,85).toFixed(1)+'%';fxl.appendChild(c);setTimeout(()=>c.remove(),1300);pf.yt=setTimeout(yel,rnd(5000,12000))};pf.yt=setTimeout(yel,rnd(2500,5000));
+    let s='';const G='♪♫♩♬';for(let i=0;i<16;i++){const x=i%2?rnd(1,9):rnd(88,97);s+='<span class="sp note" data-x="'+x+'" data-b="'+rnd(0,1)+'" data-v="'+rnd(.25,.6)+'" style="font-size:'+rnd(18,30)+'px">'+G[i%4]+'</span>'}fxl.innerHTML=s;pf.sp=[...fxl.children];
     h2s.forEach((x,i)=>{if(i===0)return;const c=CARDS[i%CARDS.length],d=document.createElement('div');d.className='sep';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="cd"><div class="bk"></div><div class="fr'+(c[2]?' red':'')+'"><b>'+c[0]+'</b><i>'+c[1]+'</i></div></div>';x.before(d);io&&io.observe(d)})}
   if(type==='embers'){fxl.innerHTML='<div class="beat"></div>';pf.beat=fxl.firstChild;pf.beatD=0}
   if(type==='iris'){const ah=h2s.find(x=>/Aneddoti/.test(x.textContent));if(ah){let n=ah.nextElementSibling;while(n&&n.tagName!=='H2'){if(n.matches('ul,ol'))n.querySelectorAll('li').forEach(li=>{li.classList.add('ink');pf.ink.push(li)});else if(n.matches('p')){n.classList.add('ink');pf.ink.push(n)}n=n.nextElementSibling}}
